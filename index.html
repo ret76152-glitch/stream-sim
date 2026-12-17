@@ -1,0 +1,2071 @@
+<title>Стрим с нуля</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Симулятор стримера: создай персонажа, выбери возраст и город, стримь на TikTok, YouTube, Twitch и в Telegram, читай живой чат, собирай донаты в гривнах и прокачивай сетап от телефона до игрового ПК. Игра про рост с нуля, стримы дома и на улице, хайп и аппаратуру.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2d78'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M25 19l22 13-22 13z' fill='white'/%3E%3C/svg%3E">
+<style>
+/* ── Токены ─────────────────────────────────────────────────────────── */
+:root{
+  color-scheme: dark;
+  --bg:#07070c;
+  --surface:rgba(255,255,255,.04);
+  --surface-2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.16);
+  --txt:#f3f3f8;
+  --muted:#9090a6;
+  --dim:#64647b;
+  --pink:#ff2d78;
+  --pink-soft:#ff7ab0;
+  --cyan:#33d6ff;
+  --amber:#ffc53d;
+  --green:#3ddc97;
+  --red:#ff5d5d;
+  --violet:#8b5cf6;
+  --a1:#ff2d78;
+  --a2:#ff9a3d;
+  --r:18px;
+  --disp:'Manrope','Inter',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+}
+
+/* ── База ───────────────────────────────────────────────────────────── */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:var(--body);
+  color:var(--txt);
+  min-height:100dvh;
+  background:
+    radial-gradient(900px 620px at 8% -12%, rgba(255,45,120,.17), transparent 62%),
+    radial-gradient(820px 560px at 94% -6%, rgba(51,214,255,.11), transparent 58%),
+    radial-gradient(760px 520px at 50% 110%, rgba(139,92,246,.10), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  padding-block:0 28px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  overflow-x:hidden;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+.hidden{display:none !important}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+::selection{background:rgba(255,45,120,.35)}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:9px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2);background-clip:padding-box}
+::-webkit-scrollbar-track{background:transparent}
+
+.wrap{max-width:1420px;margin:0 auto}
+
+/* ── Создание персонажа ─────────────────────────────────────────────── */
+.create{
+  min-height:calc(100dvh - 28px);
+  max-width:1120px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1.02fr .98fr;
+  gap:56px;
+  align-items:center;
+  padding-block:44px;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--pink-soft);
+  border:1px solid rgba(255,45,120,.3);
+  background:rgba(255,45,120,.08);
+  padding:7px 12px;border-radius:999px;
+}
+.kicker::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);animation:pulse 1.6s infinite}
+.hero h1{
+  font-family:var(--disp);font-weight:800;
+  font-size:clamp(46px,6.6vw,84px);
+  line-height:.94;letter-spacing:-.045em;
+  margin:18px 0 20px;
+  text-wrap:balance;
+}
+.grad{
+  background:linear-gradient(105deg,#ffb3cc 0%,var(--pink) 34%,var(--violet) 72%,var(--cyan) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{
+  color:var(--muted);font-size:15px;line-height:1.6;max-width:44ch;
+}
+.hero-list{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:11px}
+.hero-list li{display:flex;align-items:center;gap:11px;font-size:13.5px;color:#cfcfdd}
+.hero-list li span{
+  width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;
+  background:var(--surface-2);border:1px solid var(--line);font-size:14px;
+}
+.hero-platforms{display:flex;gap:7px;flex-wrap:wrap;margin-top:26px}
+.hp{
+  font-size:11px;font-weight:700;letter-spacing:.02em;
+  padding:6px 11px;border-radius:999px;
+  border:1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  color:var(--c);
+  background:color-mix(in srgb, var(--c) 10%, transparent);
+}
+.create-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:26px;
+  box-shadow:0 40px 90px -50px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(14px);
+}
+.cc-head{
+  font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:-.02em;margin-bottom:4px;
+}
+.cc-sub{font-size:12.5px;color:var(--dim);margin-bottom:20px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;min-width:0}
+.field > span{
+  font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+}
+.field input,.field select{
+  width:100%;
+  background:rgba(255,255,255,.045);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px 13px;
+  font-size:14px;
+  outline:none;
+  transition:border-color .16s, box-shadow .16s, background .16s;
+  color:var(--txt);
+}
+.field input::placeholder{color:var(--dim)}
+.field input:focus,.field select:focus{
+  border-color:rgba(255,45,120,.55);
+  background:rgba(255,255,255,.065);
+  box-shadow:0 0 0 3px rgba(255,45,120,.13);
+}
+.field input.invalid{border-color:rgba(255,93,93,.7);box-shadow:0 0 0 3px rgba(255,93,93,.12)}
+.row2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.colors{display:flex;gap:9px;flex-wrap:wrap;padding-top:2px}
+.swatch{
+  width:34px;height:34px;border-radius:50%;border:2px solid transparent;padding:0;
+  box-shadow:0 4px 14px -4px rgba(0,0,0,.8);
+  transition:transform .16s, border-color .16s;
+}
+.swatch:hover{transform:scale(1.08)}
+.swatch.active{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.16)}
+.handles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.h-field{
+  display:flex;align-items:center;gap:8px;min-width:0;
+  background:rgba(255,255,255,.045);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:6px 9px;
+  transition:border-color .16s, box-shadow .16s;
+}
+.h-field:focus-within{border-color:rgba(51,214,255,.5);box-shadow:0 0 0 3px rgba(51,214,255,.1)}
+.h-field i{
+  width:24px;height:24px;flex:none;border-radius:7px;
+  display:grid;place-items:center;font-style:normal;
+  font-size:9px;font-weight:800;color:#07070c;letter-spacing:-.02em;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+}
+.h-field input{
+  border:none;background:transparent;padding:5px 0;font-size:12.5px;width:100%;min-width:0;outline:none;
+}
+.form-err{min-height:17px;margin:0 0 8px;font-size:12px;color:#ff9a9a}
+.create-card .btn{width:100%}
+.cc-note{font-size:11px;color:var(--dim);text-align:center;margin-top:12px}
+
+/* ── Кнопки ─────────────────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--line-2);
+  background:var(--surface);
+  color:var(--txt);
+  border-radius:12px;
+  padding:9px 15px;
+  font-size:13px;font-weight:600;
+  transition:background .16s, transform .16s, border-color .16s, filter .16s, opacity .16s;
+}
+.btn:hover{background:var(--surface-2);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-primary{
+  background:linear-gradient(135deg,var(--pink),#ff6a3d 120%);
+  border-color:transparent;color:#fff;
+  box-shadow:0 14px 34px -14px rgba(255,45,120,.85);
+}
+.btn-primary:hover{filter:brightness(1.07);background:linear-gradient(135deg,var(--pink),#ff6a3d 120%)}
+.btn-primary:disabled{filter:grayscale(.5)}
+.btn-lg{padding:13px 24px;font-size:14.5px;border-radius:14px}
+.btn-ghost{background:transparent}
+.btn-ghost:hover{background:var(--surface)}
+.btn-danger{border-color:rgba(255,93,93,.4);color:#ff9a9a;background:rgba(255,93,93,.08)}
+.btn-danger:hover{background:rgba(255,93,93,.15)}
+
+/* ── Шапка игры ─────────────────────────────────────────────────────── */
+.topbar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:16px 0 15px;
+  position:relative;z-index:20;
+}
+.brand{
+  display:flex;align-items:center;gap:9px;
+  font-family:var(--disp);font-weight:800;font-size:12px;letter-spacing:.16em;
+  white-space:nowrap;
+}
+.brand-mark{
+  width:22px;height:22px;border-radius:7px;position:relative;flex:none;
+  background:linear-gradient(135deg,var(--pink),var(--violet));
+  box-shadow:0 0 22px rgba(255,45,120,.55);
+}
+.brand-mark::after{
+  content:'';position:absolute;left:8px;top:6px;
+  border-left:8px solid #fff;
+  border-top:5px solid transparent;
+  border-bottom:5px solid transparent;
+}
+.statbar{display:flex;align-items:center;gap:7px;margin-left:auto;flex-wrap:wrap}
+.stat{
+  display:flex;align-items:center;gap:7px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:7px 11px;border-radius:11px;
+  font-family:var(--mono);font-size:12.5px;font-weight:700;
+  font-variant-numeric:tabular-nums;
+  transition:border-color .2s;
+}
+.stat svg{width:13px;height:13px;opacity:.7;flex:none}
+.stat .cur{color:var(--amber);font-family:var(--body);font-weight:800;font-size:13px}
+.stat.money b{color:var(--amber)}
+.stat.follow b{color:var(--cyan)}
+.stat.day{font-family:var(--body);font-size:11.5px;font-weight:600;color:var(--muted)}
+.stat.day b{font-family:var(--mono);color:var(--txt);margin-left:3px}
+.stat.energy{gap:8px;padding:7px 10px}
+.ebar{width:60px;height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;flex:none}
+.ebar i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .3s}
+.ebar.low i{background:linear-gradient(90deg,#ff9a3d,var(--red))}
+.top-actions{display:flex;gap:7px}
+.top-actions .btn{padding:8px 12px;font-size:12px}
+.top-actions .btn.icon{width:34px;padding:0;height:34px;font-size:15px;line-height:1}
+
+/* ── Сетка ──────────────────────────────────────────────────────────── */
+.game{
+  display:grid;
+  grid-template-columns:300px minmax(0,1fr) 342px;
+  gap:14px;
+  height:calc(100dvh - 104px);
+  min-height:520px;
+}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
+.col.scroll{overflow-y:auto;padding-right:5px;padding-bottom:4px}
+.col-center{min-width:0}
+
+/* ── Панели ─────────────────────────────────────────────────────────── */
+.panel{
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:13px;
+  backdrop-filter:blur(10px);
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-family:var(--disp);font-weight:700;font-size:11px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:11px;
+}
+.quality-pill{
+  font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:0;
+  text-transform:none;color:var(--cyan);
+  background:rgba(51,214,255,.09);
+  border:1px solid rgba(51,214,255,.22);
+  padding:3px 7px;border-radius:6px;white-space:nowrap;
+}
+
+/* ── Профиль ────────────────────────────────────────────────────────── */
+.prof-top{display:flex;align-items:center;gap:11px}
+.prof-ava{
+  width:50px;height:50px;flex:none;border-radius:15px;
+  display:grid;place-items:center;
+  font-family:var(--disp);font-weight:800;font-size:19px;color:#fff;
+  background:linear-gradient(135deg,var(--a1),var(--a2));
+  box-shadow:0 10px 26px -10px var(--a1);
+}
+.prof-name{font-family:var(--disp);font-weight:800;font-size:16px;letter-spacing:-.01em;line-height:1.2}
+.prof-handle{font-size:11.5px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+.prof-meta{font-size:12px;color:var(--muted);margin-top:10px}
+.prof-title{
+  display:inline-block;margin-top:9px;
+  font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  padding:5px 9px;border-radius:7px;
+  color:#ffb3d0;
+  background:linear-gradient(135deg,rgba(255,45,120,.16),rgba(139,92,246,.16));
+  border:1px solid rgba(255,45,120,.24);
+}
+.prof-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+}
+.prof-stats b{
+  display:block;font-family:var(--mono);font-size:13px;font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.prof-stats span{
+  display:block;font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;margin-top:2px;
+}
+
+/* ── Локации ────────────────────────────────────────────────────────── */
+.loc-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.loc{
+  padding:9px 8px;border-radius:11px;
+  border:1px solid var(--line);
+  background:transparent;
+  font-size:12px;font-weight:600;color:var(--muted);
+  transition:.16s;
+}
+.loc:hover:not(:disabled){background:var(--surface);color:var(--txt)}
+.loc.active{background:var(--surface-2);color:var(--txt);border-color:var(--line-2)}
+.loc:disabled{opacity:.4;cursor:not-allowed}
+.loc-hint{font-size:11px;line-height:1.45;color:var(--dim);margin-top:9px}
+
+/* ── Платформы ──────────────────────────────────────────────────────── */
+.platforms{display:flex;flex-direction:column;gap:3px}
+.plat{
+  display:flex;align-items:center;gap:9px;
+  padding:7px;border-radius:12px;
+  border:1px solid transparent;
+  transition:.15s;
+  cursor:pointer;
+}
+.plat:hover{background:rgba(255,255,255,.035)}
+.plat.active{background:rgba(255,255,255,.055);border-color:var(--line)}
+.plat-badge{
+  width:32px;height:32px;flex:none;border-radius:10px;
+  display:grid;place-items:center;
+  font-size:10px;font-weight:800;letter-spacing:-.03em;color:#07070c;
+}
+.plat-info{flex:1;min-width:0}
+.plat-name{font-size:12.5px;font-weight:600;line-height:1.3}
+.plat-fol{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:1px}
+.plat-fol.live-txt{color:var(--green);font-weight:700;display:flex;align-items:center;gap:4px}
+.plat-go{
+  border:none;background:rgba(255,255,255,.065);
+  color:var(--txt);font-size:10.5px;font-weight:700;
+  padding:6px 9px;border-radius:8px;
+  transition:.15s;white-space:nowrap;flex:none;
+}
+.plat-go:hover:not(:disabled){background:var(--pc);color:#07070c}
+.plat-go:disabled{opacity:.4;cursor:not-allowed}
+.plat.on-air .plat-fol::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.2s infinite}
+
+/* ── Сцена ──────────────────────────────────────────────────────────── */
+.stage{
+  position:relative;flex:none;
+  width:100%;max-width:100%;
+  border-radius:22px;overflow:hidden;
+  border:1px solid var(--line);
+  background:#0a0a12;
+  aspect-ratio:16/9;
+  min-height:236px;
+  max-height:40dvh;
+  box-shadow:0 30px 80px -46px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.04);
+  isolation:isolate;
+}
+.stage-bg{position:absolute;inset:0;transition:background .5s}
+.stage[data-loc="home"] .stage-bg{
+  background:
+    radial-gradient(70% 90% at 18% 12%, rgba(255,45,120,.34), transparent 64%),
+    radial-gradient(62% 82% at 86% 8%, rgba(139,92,246,.26), transparent 62%),
+    radial-gradient(90% 60% at 50% 116%, rgba(51,214,255,.13), transparent 62%),
+    linear-gradient(180deg,#170f29,#0a0912 82%);
+}
+.stage[data-loc="street"] .stage-bg{
+  background:
+    radial-gradient(52% 46% at 76% 20%, rgba(255,197,61,.28), transparent 70%),
+    radial-gradient(46% 42% at 16% 32%, rgba(51,214,255,.24), transparent 70%),
+    radial-gradient(90% 52% at 50% 122%, rgba(139,92,246,.22), transparent 70%),
+    linear-gradient(180deg,#071124,#0a0916 86%);
+}
+.stage-bg::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:36px 36px;
+  -webkit-mask-image:radial-gradient(72% 72% at 50% 42%, #000, transparent 86%);
+  mask-image:radial-gradient(72% 72% at 50% 42%, #000, transparent 86%);
+}
+.stage[data-loc="street"] .stage-bg::after{
+  content:'';position:absolute;inset:0;opacity:.65;
+  background-image:
+    radial-gradient(circle, rgba(255,197,61,.5) 0 1.4px, transparent 2.2px),
+    radial-gradient(circle, rgba(51,214,255,.42) 0 1.1px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,.35) 0 .9px, transparent 1.8px);
+  background-size:120px 120px, 74px 74px, 46px 46px;
+  background-position:0 0, 37px 44px, 12px 9px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 12%,#000 42%,#000 84%,transparent);
+  mask-image:linear-gradient(180deg,transparent 12%,#000 42%,#000 84%,transparent);
+}
+.stage-scene{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+.ava-ring{position:relative;display:grid;place-items:center;padding:14px}
+.ava-ring::before{
+  content:'';position:absolute;left:50%;top:50%;translate:-50% -50%;
+  width:calc(100% - 5px);aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--pink),var(--cyan),var(--amber),var(--violet),var(--pink));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  opacity:0;transition:opacity .4s;
+  animation:spin 7s linear infinite;
+}
+.stage.is-live .ava-ring::before{opacity:.95}
+.ava{
+  position:relative;z-index:1;
+  width:clamp(82px,16.5vh,122px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;
+  font-family:var(--disp);font-weight:800;font-size:clamp(26px,4.6vh,40px);color:#fff;
+  background:linear-gradient(135deg,var(--a1),var(--a2));
+  box-shadow:0 26px 70px -20px var(--a1), inset 0 -12px 34px rgba(0,0,0,.35);
+  transition:transform .4s;
+}
+.stage.is-live .ava{animation:breathe 3.4s ease-in-out infinite}
+.eq{
+  position:absolute;left:50%;bottom:2px;translate:-50% 0;
+  display:flex;align-items:flex-end;gap:3px;height:18px;
+  opacity:0;transition:opacity .3s;z-index:2;
+}
+.stage.is-live .eq{opacity:1}
+.eq i{width:3px;height:5px;border-radius:2px;background:var(--green);animation:eq .85s ease-in-out infinite alternate}
+.eq i:nth-child(2){background:var(--cyan);animation-delay:.12s}
+.eq i:nth-child(3){background:var(--amber);animation-delay:.24s}
+.eq i:nth-child(4){background:var(--pink);animation-delay:.06s}
+.stage-top{
+  position:absolute;top:11px;left:11px;right:11px;
+  display:flex;align-items:center;gap:7px;z-index:4;
+}
+.live-pill{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,45,120,.14);
+  border:1px solid rgba(255,45,120,.5);
+  color:#ff9dc0;font-size:9.5px;font-weight:800;letter-spacing:.14em;
+  padding:5px 9px;border-radius:7px;
+  opacity:0;transform:translateY(-5px);transition:.3s;
+}
+.stage.is-live .live-pill{opacity:1;transform:none}
+.live-pill i{width:5px;height:5px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);animation:pulse 1.4s infinite}
+.loc-pill{
+  font-size:9.5px;font-weight:700;letter-spacing:.04em;
+  padding:5px 8px;border-radius:7px;
+  background:rgba(6,6,12,.5);border:1px solid var(--line);
+  color:var(--muted);backdrop-filter:blur(6px);
+}
+.spacer{flex:1}
+.viewer-pill{
+  display:flex;align-items:center;gap:5px;
+  background:rgba(6,6,12,.55);border:1px solid var(--line);
+  padding:5px 9px;border-radius:7px;
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  font-variant-numeric:tabular-nums;backdrop-filter:blur(6px);
+}
+.viewer-pill svg{width:12px;height:12px;opacity:.75}
+.plat-pill{
+  width:26px;height:26px;border-radius:8px;
+  display:grid;place-items:center;
+  font-size:8.5px;font-weight:800;letter-spacing:-.03em;color:#07070c;
+  box-shadow:0 4px 14px -6px rgba(0,0,0,.8);
+}
+.stage-bottom{
+  position:absolute;left:13px;right:13px;bottom:11px;
+  display:flex;align-items:flex-end;gap:12px;z-index:4;
+}
+.hype{flex:1;min-width:0;opacity:0;transform:translateY(7px);transition:.35s}
+.stage.is-live .hype{opacity:1;transform:none}
+.hype-row{
+  display:flex;justify-content:space-between;
+  font-size:9px;font-weight:800;letter-spacing:.13em;
+  color:rgba(255,255,255,.62);margin-bottom:5px;
+}
+.hype-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.hype-bar i{
+  display:block;height:100%;width:0;border-radius:6px;
+  background:linear-gradient(90deg,var(--cyan),var(--pink) 55%,var(--amber));
+  box-shadow:0 0 14px rgba(255,45,120,.65);
+  transition:width .28s;
+}
+.stream-time{
+  font-family:var(--mono);font-size:11.5px;font-weight:700;
+  color:rgba(255,255,255,.7);
+  opacity:0;transition:opacity .3s;
+}
+.stage.is-live .stream-time{opacity:1}
+.stage-idle{
+  position:absolute;inset:0;z-index:6;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:radial-gradient(80% 80% at 50% 42%, rgba(10,9,18,.5), rgba(7,7,12,.86));
+  backdrop-filter:blur(7px);
+  transition:opacity .35s, visibility .35s;
+  padding:16px;
+}
+.stage.is-live .stage-idle{opacity:0;visibility:hidden}
+.idle-kicker{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.idle-plat{font-family:var(--disp);font-weight:800;font-size:clamp(20px,3.4vh,26px);letter-spacing:-.02em;margin-bottom:1px}
+.idle-tag{font-size:10.5px;color:var(--muted);margin-bottom:6px;text-align:center}
+.idle-hint{font-size:10.5px;color:var(--dim);margin-top:2px}
+.stage-toasts{
+  position:absolute;top:50px;right:11px;z-index:7;
+  display:flex;flex-direction:column;gap:5px;align-items:flex-end;
+  pointer-events:none;
+}
+.stage-toast{
+  max-width:230px;
+  background:rgba(12,12,20,.86);
+  border:1px solid rgba(255,197,61,.35);
+  color:#ffe3a3;
+  padding:6px 10px;border-radius:9px;
+  font-size:11px;font-weight:600;
+  backdrop-filter:blur(8px);
+  animation:toastIn .3s cubic-bezier(.2,.9,.3,1.2) both;
+  box-shadow:0 10px 30px -14px rgba(0,0,0,.9);
+  transition:opacity .3s, transform .3s;
+}
+.stage-toast.out{opacity:0;transform:translateX(14px)}
+
+/* ── Действия ───────────────────────────────────────────────────────── */
+.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:none}
+.act{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.032);
+  padding:7px 10px;border-radius:10px;
+  font-size:11.5px;font-weight:600;color:var(--txt);
+  transition:.15s;
+  white-space:nowrap;
+}
+.act b{color:var(--green);font-size:9.5px;font-weight:800;font-family:var(--mono)}
+.act:hover:not(:disabled){background:rgba(255,255,255,.07);border-color:var(--line-2);transform:translateY(-1px)}
+.act:disabled{opacity:.32;cursor:not-allowed}
+.act.end{
+  margin-left:auto;
+  border-color:rgba(255,93,93,.32);
+  color:#ff9a9a;background:rgba(255,93,93,.06);
+}
+.act.end:hover:not(:disabled){background:rgba(255,93,93,.14);border-color:rgba(255,93,93,.5)}
+
+/* ── Чат ────────────────────────────────────────────────────────────── */
+.chat{
+  padding:0;display:flex;flex-direction:column;
+  flex:1;min-height:0;overflow:hidden;
+}
+.chat-head{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 13px;border-bottom:1px solid var(--line);flex:none;
+}
+.chat-title{font-family:var(--disp);font-weight:800;font-size:12.5px;letter-spacing:.02em}
+.chat-meta{
+  display:flex;align-items:center;gap:5px;
+  font-size:10.5px;color:var(--muted);font-family:var(--mono);
+  font-variant-numeric:tabular-nums;
+}
+.dot-live{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 7px var(--green);opacity:.5}
+.stage.is-live ~ .chat .dot-live{opacity:1} /* не сработает вне общего родителя, оставляем как есть */
+.chat-plat{
+  margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.05em;
+  color:var(--muted);background:var(--surface);border:1px solid var(--line);
+  padding:3px 7px;border-radius:6px;
+}
+.chat-feed{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:7px 8px 12px;
+  display:flex;flex-direction:column;gap:1px;
+  scrollbar-gutter:stable;
+}
+.msg{
+  display:flex;gap:6px;align-items:flex-start;
+  padding:5px 8px;border-radius:9px;
+  font-size:12.5px;line-height:1.42;
+  animation:msgIn .24s ease both;
+}
+.msg .dot{width:5px;height:5px;border-radius:50%;margin-top:6px;flex:none}
+.msg .body{min-width:0}
+.msg .nm{font-weight:700;font-size:12px}
+.msg .tx{color:#d7d7e4;overflow-wrap:anywhere}
+.msg.sys{justify-content:center;padding:3px 8px}
+.msg.sys .tx{font-size:11px;color:var(--dim);font-style:italic}
+.msg.me{background:rgba(255,45,120,.08);border:1px solid rgba(255,45,120,.18)}
+.msg.me .nm{color:var(--pink-soft)}
+.msg.me .tx{color:#ffc6da}
+.msg.donate{
+  background:linear-gradient(90deg,rgba(255,197,61,.13),rgba(255,197,61,.035));
+  border:1px solid rgba(255,197,61,.26);
+  padding:7px 9px;
+}
+.msg.donate .nm{font-size:12px}
+.msg.donate .amt{
+  font-family:var(--mono);font-weight:700;color:var(--amber);
+  font-size:11.5px;margin-left:5px;
+}
+.msg.donate .tx{display:block;font-size:12px;color:#ffe9b8;margin-top:1px}
+.msg.hate{background:rgba(255,93,93,.07)}
+.msg.hate .tx{color:#ffb4b4}
+.chat-empty{
+  margin:auto;text-align:center;padding:24px;color:var(--dim);font-size:12px;line-height:1.6;max-width:30ch;
+}
+
+/* ── Магазин ────────────────────────────────────────────────────────── */
+.shop-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(0,0,0,.22);padding:3px;border-radius:10px;margin-bottom:9px}
+.stab{
+  border:none;background:transparent;color:var(--muted);
+  font-size:11.5px;font-weight:600;padding:6px 8px;border-radius:8px;transition:.15s;
+}
+.stab:hover{color:var(--txt)}
+.stab.active{background:var(--surface-2);color:var(--txt)}
+.shop-list{display:flex;flex-direction:column;gap:1px}
+.shop-item{
+  display:flex;align-items:center;gap:9px;
+  padding:7px;border-radius:11px;
+  transition:background .15s;
+}
+.shop-item:hover{background:rgba(255,255,255,.035)}
+.shop-item.owned{opacity:.62}
+.ico{
+  width:34px;height:34px;flex:none;border-radius:10px;
+  display:grid;place-items:center;font-size:16px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.05);
+}
+.info{flex:1;min-width:0}
+.info .nm{font-size:12.5px;font-weight:600;line-height:1.3}
+.info .ds{font-size:10px;color:var(--dim);line-height:1.35;margin-top:1px}
+.buy{
+  flex:none;border:1px solid var(--line-2);
+  background:rgba(255,255,255,.05);color:var(--txt);
+  font-family:var(--mono);font-size:10.5px;font-weight:700;
+  padding:6px 9px;border-radius:8px;transition:.15s;white-space:nowrap;
+}
+.buy:hover:not(:disabled){background:var(--green);border-color:var(--green);color:#06110c}
+.buy:disabled{opacity:.35;cursor:not-allowed}
+.owned-tag{font-size:10px;font-weight:700;color:var(--green);white-space:nowrap;padding:0 3px}
+.tip{
+  border:1px dashed rgba(255,255,255,.13);
+  border-radius:14px;padding:11px 12px;
+  font-size:11px;line-height:1.5;color:var(--muted);
+  display:flex;gap:8px;
+}
+.tip b{color:var(--txt);font-weight:700}
+.tip-ico{flex:none;opacity:.8}
+
+/* ── Модалка ────────────────────────────────────────────────────────── */
+.modal-back{
+  position:fixed;inset:0;z-index:100;
+  display:grid;place-items:center;
+  padding:20px;
+  background:rgba(4,4,8,.72);
+  backdrop-filter:blur(10px);
+  animation:fade .2s ease;
+}
+.modal{
+  width:min(430px,100%);
+  border-radius:24px;
+  background:linear-gradient(180deg,#16161f,#0d0d15);
+  border:1px solid var(--line-2);
+  padding:24px;
+  box-shadow:0 40px 100px -30px rgba(0,0,0,.9);
+  animation:pop .28s cubic-bezier(.2,.9,.3,1.15);
+}
+.modal h2{
+  font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:-.02em;margin-bottom:14px;
+}
+.sum-hero{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:14px 16px;border-radius:15px;margin-bottom:14px;
+  background:linear-gradient(135deg,rgba(255,45,120,.14),rgba(139,92,246,.1));
+  border:1px solid rgba(255,45,120,.22);
+}
+.sum-hero span{font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pink-soft)}
+.sum-hero b{font-family:var(--mono);font-size:27px;font-weight:700;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+.sum-hero small{font-size:10.5px;color:var(--muted)}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.sum-grid > div{background:#101018;padding:10px 12px}
+.sum-grid span{display:block;font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.sum-grid b{display:block;font-family:var(--mono);font-size:13.5px;margin-top:3px;font-variant-numeric:tabular-nums}
+.sum-note{font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:14px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.modal-actions .btn{flex:1}
+
+/* ── Тосты ──────────────────────────────────────────────────────────── */
+.gtoasts{
+  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom, 0px));
+  translate:-50% 0;z-index:200;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  pointer-events:none;width:min(92vw,400px);
+}
+.gtoast{
+  max-width:100%;
+  background:rgba(16,16,24,.94);
+  border:1px solid var(--line-2);
+  color:var(--txt);
+  font-size:12px;font-weight:600;
+  padding:9px 14px;border-radius:11px;
+  box-shadow:0 16px 40px -16px rgba(0,0,0,.95);
+  animation:toastUp .28s cubic-bezier(.2,.9,.3,1.2) both;
+  transition:opacity .3s, transform .3s;
+  text-align:center;
+}
+.gtoast.warn{border-color:rgba(255,197,61,.4);color:#ffe3a3}
+.gtoast.good{border-color:rgba(61,220,151,.35)}
+.gtoast.out{opacity:0;transform:translateY(8px)}
+
+/* ── Анимации ───────────────────────────────────────────────────────── */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes breathe{50%{transform:scale(1.035)}}
+@keyframes eq{0%{height:4px}100%{height:17px}}
+@keyframes msgIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes toastUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── Адаптив ────────────────────────────────────────────────────────── */
+@media (max-width:1120px){
+  .create{grid-template-columns:1fr;gap:34px;max-width:620px;padding-block:32px}
+  .hero h1{font-size:clamp(42px,9vw,66px)}
+  .hero-list{display:none}
+  .game{grid-template-columns:1fr;height:auto;min-height:0;gap:12px}
+  .col{height:auto;overflow:visible}
+  .col-center{order:1}
+  .col-left{order:2}
+  .col-right{order:3}
+  .col.scroll{overflow:visible;padding-right:0}
+  .stage{aspect-ratio:16/9;max-height:none;min-height:0}
+  .chat{height:350px;flex:none}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(7,7,12,.82);backdrop-filter:blur(14px);margin-inline:-16px;padding-inline:16px}
+}
+@media (max-width:600px){
+  .create-card{padding:20px}
+  .row2{grid-template-columns:1fr}
+  .handles{grid-template-columns:1fr}
+  .brand span:last-child{display:none}
+  .statbar{order:3;width:100%;margin-left:0;justify-content:space-between}
+  .stat{padding:6px 9px;font-size:11.5px}
+  .stat.day{display:none}
+  .ebar{width:40px}
+  .topbar{padding-block:11px;gap:8px}
+  .top-actions{margin-left:auto}
+  .stage{min-height:212px}
+  .actions{gap:5px}
+  .act{padding:7px 8px;font-size:10.5px}
+  .act b{display:none}
+  .chat{height:320px}
+  .modal{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+</style>
+
+<!-- ══ Экран создания ══ -->
+<section id="createScreen" class="create">
+  <div class="hero">
+    <div class="kicker">симулятор стримера</div>
+    <h1>СТРИМ<br><span class="grad">С НУЛЯ</span></h1>
+    <p class="hero-sub">Телефон, кухня и ноль подписчиков. Через несколько месяцев — стрим-станция мечты и чат, который скандирует твой ник.</p>
+    <ul class="hero-list">
+      <li><span>📱</span> Начни со смартфона и дорасти до игрового ПК</li>
+      <li><span>💬</span> Живой чат, хайп и донаты в реальном времени</li>
+      <li><span>🏙️</span> Стримь дома или выходи на улицу</li>
+      <li><span>₴</span> Копи гривны и вкладывай всё в сетап</li>
+    </ul>
+    <div class="hero-platforms">
+      <span class="hp" style="--c:#25f4ee">TikTok</span>
+      <span class="hp" style="--c:#ff5a5a">YouTube</span>
+      <span class="hp" style="--c:#a970ff">Twitch</span>
+      <span class="hp" style="--c:#5eb5f7">Telegram</span>
+    </div>
+  </div>
+
+  <form class="create-card" id="createForm" novalidate>
+    <div class="cc-head">Кто ты сегодня?</div>
+    <div class="cc-sub">Это твоя отправная точка. Всё остальное соберёшь в эфире.</div>
+
+    <label class="field">
+      <span>Имя</span>
+      <input id="inName" maxlength="16" placeholder="Например, Данил" autocomplete="off" spellcheck="false">
+    </label>
+
+    <div class="row2">
+      <label class="field">
+        <span>Возраст</span>
+        <input id="inAge" type="number" min="14" max="70" value="18" inputmode="numeric">
+      </label>
+      <label class="field">
+        <span>Город рождения</span>
+        <select id="inCity"></select>
+      </label>
+    </div>
+
+    <div class="field">
+      <span>Твой образ</span>
+      <div class="colors" id="colors" role="group" aria-label="Цвет аватара"></div>
+    </div>
+
+    <div class="field">
+      <span>Ники на платформах</span>
+      <div class="handles">
+        <label class="h-field" style="--c1:#25f4ee;--c2:#fe2c55">
+          <i>TT</i><input id="hTiktok" maxlength="20" placeholder="tiktok" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="h-field" style="--c1:#ff6b6b;--c2:#ff0033">
+          <i>YT</i><input id="hYoutube" maxlength="20" placeholder="youtube" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="h-field" style="--c1:#c2a6ff;--c2:#7a3cff">
+          <i>TW</i><input id="hTwitch" maxlength="20" placeholder="twitch" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="h-field" style="--c1:#7dd3fc;--c2:#2aabee">
+          <i>TG</i><input id="hTelegram" maxlength="20" placeholder="telegram" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+    </div>
+
+    <p class="form-err" id="formErr"></p>
+    <button type="submit" class="btn btn-primary btn-lg">Начать карьеру</button>
+    <p class="cc-note">Игра сохраняется в этом браузере автоматически.</p>
+  </form>
+</section>
+
+<!-- ══ Игра ══ -->
+<div id="gameScreen" class="hidden">
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark"></span><span>СТРИМ С НУЛЯ</span></div>
+      <div class="statbar">
+        <div class="stat money"><span class="cur">₴</span><b id="hMoney">0</b></div>
+        <div class="stat follow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          <b id="hFollowers">0</b>
+        </div>
+        <div class="stat energy"><div class="ebar" id="eBar"><i id="eFill"></i></div><b id="hEnergy">100</b></div>
+        <div class="stat day">День<b id="hDay">1</b></div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="sleepBtn" type="button">Поспать</button>
+        <button class="btn btn-ghost icon" id="resetBtn" type="button" aria-label="Начать заново" title="Начать заново">⟳</button>
+      </div>
+    </header>
+
+    <main class="game">
+      <!-- левая колонка -->
+      <div class="col col-left scroll">
+        <section class="panel profile">
+          <div class="prof-top">
+            <div class="prof-ava" id="profAva">Д</div>
+            <div style="min-width:0">
+              <div class="prof-name" id="profName">—</div>
+              <div class="prof-handle" id="profHandle">@—</div>
+            </div>
+          </div>
+          <div class="prof-meta" id="profMeta">—</div>
+          <div class="prof-title" id="profTitle">Мечтатель</div>
+          <div class="prof-stats">
+            <div><b id="pBest">0</b><span>пик эфира</span></div>
+            <div><b id="pEarned">0 ₴</b><span>заработано</span></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">Где стримим</div>
+          <div class="loc-row" id="locRow">
+            <button class="loc active" type="button" data-loc="home">🏠 Дом</button>
+            <button class="loc" type="button" data-loc="street">🌃 Улица</button>
+          </div>
+          <div class="loc-hint" id="locHint">Дом: энергия тратится медленнее и донаты стабильнее.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">Платформы</div>
+          <div class="platforms" id="platforms"></div>
+        </section>
+
+        <section class="tip">
+          <span class="tip-ico">💡</span>
+          <div><b>Совет.</b> <span id="tipText">Выбери платформу и нажми «Начать эфир».</span></div>
+        </section>
+      </div>
+
+      <!-- центр -->
+      <div class="col col-center">
+        <section class="stage" id="stage" data-loc="home">
+          <div class="stage-bg"></div>
+          <div class="stage-top">
+            <div class="live-pill"><i></i>LIVE</div>
+            <div class="loc-pill" id="stageLoc">Дома</div>
+            <div class="spacer"></div>
+            <div class="viewer-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <b id="viewCount">0</b>
+            </div>
+            <div class="plat-pill" id="platPill">TT</div>
+          </div>
+
+          <div class="stage-scene">
+            <div class="ava-ring">
+              <div class="ava" id="stageAva">Д</div>
+              <div class="eq"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+
+          <div class="stage-bottom">
+            <div class="hype">
+              <div class="hype-row"><span>ХАЙП</span><b id="hypeVal">0%</b></div>
+              <div class="hype-bar"><i id="hypeFill"></i></div>
+            </div>
+            <div class="stream-time" id="streamTime">00:00</div>
+          </div>
+
+          <div class="stage-idle" id="stageIdle">
+            <div class="idle-kicker">платформа</div>
+            <div class="idle-plat" id="idlePlat">TikTok</div>
+            <div class="idle-tag" id="idleTag">Скорость и виральность</div>
+            <button class="btn btn-primary btn-lg" id="startBtn" type="button">Начать эфир</button>
+            <div class="idle-hint">или выбери другую платформу слева</div>
+          </div>
+
+          <div class="stage-toasts" id="stageToasts"></div>
+        </section>
+
+        <div class="actions" id="actions">
+          <button class="act" type="button" data-act="chat">💬 Ответить <b>+12</b></button>
+          <button class="act" type="button" data-act="music">🎵 Музыка <b>+8</b></button>
+          <button class="act" type="button" data-act="dance">🕺 Станцевать <b>+18</b></button>
+          <button class="act" type="button" data-act="setup">⚙️ Сетап <b>+10</b></button>
+          <button class="act end" type="button" id="endBtn">Завершить</button>
+        </div>
+
+        <section class="panel chat">
+          <div class="chat-head">
+            <span class="chat-title">Чат</span>
+            <span class="chat-meta"><i class="dot-live" id="chatDot"></i><span id="chatOnline">0</span> онлайн</span>
+            <span class="chat-plat" id="chatPlat">TikTok</span>
+          </div>
+          <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <!-- правая колонка -->
+      <div class="col col-right scroll">
+        <section class="panel">
+          <div class="panel-head">Магазин <span class="quality-pill" id="qPill">Качество 1/28</span></div>
+          <div class="shop-tabs">
+            <button class="stab active" type="button" data-tab="gear">Аппаратура</button>
+            <button class="stab" type="button" data-tab="boost">Бусты</button>
+          </div>
+          <div class="shop-list" id="shopList"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="gtoasts" id="gtoasts" aria-live="polite"></div>
+
+<div class="modal-back" id="modalBack" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ─────────────────────────── Данные ─────────────────────────── */
+
+var PLATFORMS = {
+  tiktok:   {id:'tiktok',   name:'TikTok',   short:'TT', c1:'#25f4ee', c2:'#fe2c55', mult:1.45, growth:1.9,  freq:1.35, size:0.5,  tag:'Скорость и виральность'},
+  youtube:  {id:'youtube',  name:'YouTube',  short:'YT', c1:'#ff6b6b', c2:'#ff0033', mult:1.00, growth:1.0,  freq:0.80, size:1.25, tag:'Стабильность и донаты'},
+  twitch:   {id:'twitch',   name:'Twitch',   short:'TW', c1:'#c2a6ff', c2:'#7a3cff', mult:1.25, growth:1.15, freq:1.05, size:1.15, tag:'Лояльный чат'},
+  telegram: {id:'telegram', name:'Telegram', short:'TG', c1:'#7dd3fc', c2:'#2aabee', mult:0.55, growth:0.62, freq:0.70, size:1.60, tag:'Свой канал, крупные донаты'}
+};
+
+var GEAR = [
+  {id:'phone',     name:'Смартфон',            icon:'📱', price:0,     q:1, desc:'С него начинают все'},
+  {id:'light',     name:'Кольцевая лампа',      icon:'💡', price:900,   q:1, desc:'Картинка сразу дороже'},
+  {id:'lav',       name:'Петличный микрофон',   icon:'🎙️', price:1500,  q:1, desc:'Голос без эха и шума'},
+  {id:'tripod',    name:'Штатив и держатель',   icon:'🎬', price:2300,  q:2, desc:'Открывает стримы на улице'},
+  {id:'headphones',name:'Наушники',             icon:'🎧', price:3200,  q:1, desc:'Слышно чат и донаты'},
+  {id:'neon',      name:'Неоновая подсветка',   icon:'🌈', price:3600,  q:1, desc:'Фон как у топовых стримеров'},
+  {id:'cam',       name:'Веб-камера HD',        icon:'📷', price:5400,  q:2, desc:'Чёткая картинка вместо мыла'},
+  {id:'audio',     name:'Звуковая карта',       icon:'🎚️', price:8600,  q:2, desc:'Студийный звук'},
+  {id:'speakers',  name:'Колонки',              icon:'🔊', price:11000, q:1, desc:'Музыка на стриме'},
+  {id:'second',    name:'Второй монитор',       icon:'📺', price:14500, q:2, desc:'Чат всегда перед глазами'},
+  {id:'laptop',    name:'Ноутбук',              icon:'💻', price:17000, q:3, desc:'Стрим без тормозов'},
+  {id:'deck',      name:'Стрим-дека',           icon:'🎛️', price:22000, q:2, desc:'Переключения одним нажатием'},
+  {id:'pc',        name:'ПК для стримов',       icon:'🖥️', price:33000, q:4, desc:'Мощный сетап'},
+  {id:'gaming',    name:'Игровой ПК',           icon:'🎮', price:68000, q:5, desc:'Всё летает на максималках'}
+];
+
+var BOOSTS = [
+  {id:'energy', name:'Энергетик',         icon:'⚡', price:300,  desc:'+30 энергии сразу'},
+  {id:'ad',     name:'Реклама эфира',     icon:'📣', price:800,  desc:'Следующий эфир ×1.7 зрителей'},
+  {id:'promo',  name:'Промо у блогера',   icon:'🤝', price:2600, desc:'+8% подписчиков выбранной платформы'},
+  {id:'mod',    name:'Модератор чата',    icon:'🛡️', price:4500, desc:'Банит хейтеров и даёт +10% донатов'}
+];
+
+var MAX_QUALITY = GEAR.reduce(function(s,g){ return s + g.q; }, 0);
+
+var CITIES = ['Киев','Львов','Одесса','Харьков','Днепр','Полтава','Винница','Запорожье','Черновцы','Ужгород','Николаев','Сумы','Тернополь','Ровно'];
+
+var AVATAR_COLORS = [
+  ['#ff2d78','#ff9a3d'],
+  ['#33d6ff','#8b5cf6'],
+  ['#3ddc97','#22d3ee'],
+  ['#ffc53d','#ff4d6d'],
+  ['#a970ff','#4f7cff'],
+  ['#ff6b6b','#ff2d78']
+];
+
+var NAMES = ['Данило','Марк','Алина','Сонечко','Кирилл','Женя','Настя','Влад','кот_макс','Лера','Олексій','Тёма','Софи','Богдан','Миша','Юля','Даня','Ксюша','Ярик','Полина','Артём','Ника','Сергей','Марина','Дима','Катя','Рома','Іра','Макс','Аня','Тимур','Зоряна'];
+var NAME_COLORS = ['#ff7ab0','#5ee0ff','#ffd166','#6ee7b7','#c4a6ff','#ffa07a','#8fc9ff','#f0a6ff'];
+
+var CHAT_POOL = {
+  any: ['привет с чата!','го стрим каждый день','стрим топ','давай ещё','что за музыка?','база','лооол','первый раз тут','подписался','сколько тебе лет?','ты откуда?','картинка норм','на улице лучше','дома уютнее','скинь ник в тг','сколько зрителей?','это с телефона?','го донат','уважение','красиво','а что дальше?','звук топ','свет добавь','стрим в 4к?','чат, вы тут?','я смотрю с работы','го ютуб потом'],
+  low: ['с телефона стримишь? уважение','картинка мыльная','купи свет, темно','микрофон бы получше','норм для старта','у меня телефон лучше'],
+  high: ['сетап огонь','картинка как у топов','звук чистый','это ПК или космос?','завидуют все','ну это уже продакшн','свет просто вау','обзор сетапа давай'],
+  street: ['на улице движ','го к центру','погода норм?','реал стрим','прохожие в шоке','го в метро','люди оборачиваются'],
+  home: ['дома уютно','кофе пьёшь?','что на фоне?','комната топ','кот где?'],
+  donate: ['На новый микрофон 💪','За контент!','С меня подписка','Ты лучший','Купи себе кофе','Го коллаб','От чата 💜','Первый донат!','На мечту','Держи, братан','На лампу!','За улицу!']
+};
+
+var AMOUNTS = [20,20,30,50,50,50,69,100,100,150,200,250,500,1000];
+var REACTIONS = ['🔥🔥🔥','го ещё','лооол','красиво','лучший','вот это да','давай ещё','ТОП','чат в восторге'];
+
+var ACTIONS = {
+  chat:  {hype:12, energy:2, lines:['отвечаю чату — вы лучшие!','кого не увидел, привет!','да, я вас читаю']},
+  music: {hype:8,  energy:1, lines:['врубаю трек','ловите бит','музыка на максимум']},
+  dance: {hype:18, energy:4, lines:['танцую для вас','это вам за донаты','погнали в пляс']},
+  setup: {hype:10, energy:2, lines:['смотрите, какой сетап собрал','вот моя станция','оцените оборудование']}
+};
+
+var SAVE_KEY = 'stream_s_nulya_v1';
+var TICK_MS = 900;
+
+/* ─────────────────────────── Состояние ─────────────────────────── */
+
+var S = null;
+var stream = null;
+var tickInt = null;
+var smoothInt = null;
+var shopTab = 'gear';
+var selectedColor = 0;
+var handlesDirty = false;
+
+/* ─────────────────────────── Утилиты ─────────────────────────── */
+
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function el(tag, cls, text){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text !== undefined && text !== null) n.textContent = text;
+  return n;
+}
+function rnd(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+function fmt(n){
+  return Math.round(n).toLocaleString('ru-RU').replace(/\u00A0/g, ' ').replace(/\u202F/g, ' ');
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function yearsWord(n){
+  var m = n % 100;
+  if(m >= 11 && m <= 14) return 'лет';
+  switch(n % 10){
+    case 1: return 'год';
+    case 2: case 3: case 4: return 'года';
+    default: return 'лет';
+  }
+}
+function mmss(ms){
+  var s = Math.max(0, Math.floor(ms / 1000));
+  return String(Math.floor(s / 60)).padStart(2,'0') + ':' + String(s % 60).padStart(2,'0');
+}
+function nameColor(name){
+  var h = 0;
+  for(var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 997;
+  return NAME_COLORS[h % NAME_COLORS.length];
+}
+
+var TRANSLIT = {
+  'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y',
+  'к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f',
+  'х':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya',
+  'і':'i','ї':'yi','є':'ye','ґ':'g'
+};
+function translit(s){
+  return s.toLowerCase().split('').map(function(ch){
+    return TRANSLIT[ch] !== undefined ? TRANSLIT[ch] : ch;
+  }).join('').replace(/[^a-z0-9_]/g, '');
+}
+function normHandle(v){
+  return v.trim().replace(/^@+/, '').replace(/\s+/g, '_').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 20);
+}
+function initials(name){
+  var parts = name.trim().split(/\s+/);
+  var out = (parts[0] || '').charAt(0);
+  if(parts[1]) out += parts[1].charAt(0);
+  return out.toUpperCase();
+}
+
+/* ─────────────────────────── Создание ─────────────────────────── */
+
+function initCreate(){
+  var citySel = $('#inCity');
+  CITIES.forEach(function(c){
+    var o = document.createElement('option');
+    o.value = c;
+    o.textContent = c;
+    citySel.appendChild(o);
+  });
+
+  var colorsWrap = $('#colors');
+  AVATAR_COLORS.forEach(function(pair, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'swatch' + (i === 0 ? ' active' : '');
+    b.style.background = 'linear-gradient(135deg,' + pair[0] + ',' + pair[1] + ')';
+    b.setAttribute('aria-label', 'Цвет образа ' + (i + 1));
+    b.addEventListener('click', function(){
+      selectedColor = i;
+      $all('.swatch').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+    });
+    colorsWrap.appendChild(b);
+  });
+
+  var nameInput = $('#inName');
+  nameInput.addEventListener('input', function(){
+    var base = translit(nameInput.value.trim());
+    if(!handlesDirty) setHandles(base);
+    nameInput.classList.remove('invalid');
+  });
+
+  ['#hTiktok','#hYoutube','#hTwitch','#hTelegram'].forEach(function(sel){
+    var inp = $(sel);
+    inp.addEventListener('input', function(){
+      handlesDirty = true;
+      inp.value = inp.value.replace(/\s+/g, '');
+    });
+  });
+
+  $('#createForm').addEventListener('submit', handleSubmit);
+}
+
+function setHandles(base){
+  $('#hTiktok').value = base;
+  $('#hYoutube').value = base;
+  $('#hTwitch').value = base ? base + '_live' : '';
+  $('#hTelegram').value = base ? base + '_tg' : '';
+}
+
+function handleSubmit(e){
+  e.preventDefault();
+  var err = $('#formErr');
+  var nameInput = $('#inName');
+  var name = nameInput.value.trim().replace(/\s+/g, ' ');
+  var handles = {
+    tiktok: normHandle($('#hTiktok').value),
+    youtube: normHandle($('#hYoutube').value),
+    twitch: normHandle($('#hTwitch').value),
+    telegram: normHandle($('#hTelegram').value)
+  };
+
+  if(name.length < 2){
+    err.textContent = 'Напиши имя — хотя бы два символа.';
+    nameInput.classList.add('invalid');
+    nameInput.focus();
+    return;
+  }
+  var missing = false;
+  Object.keys(handles).forEach(function(k){ if(!handles[k]) missing = true; });
+  if(missing){
+    err.textContent = 'Придумай ник на каждой платформе — их можно менять.';
+    return;
+  }
+  err.textContent = '';
+  nameInput.classList.remove('invalid');
+
+  var age = clamp(parseInt($('#inAge').value, 10) || 18, 14, 70);
+
+  S = {
+    v: 1,
+    created: true,
+    name: name,
+    age: age,
+    city: $('#inCity').value,
+    color: selectedColor,
+    handles: handles,
+    day: 1,
+    money: 600,
+    energy: 100,
+    hype: 0,
+    followers: {tiktok:0, youtube:0, twitch:0, telegram:0},
+    owned: ['phone'],
+    location: 'home',
+    currentPlatform: 'tiktok',
+    streaming: false,
+    viewers: 0,
+    targetViewers: 0,
+    streamEarned: 0,
+    streamPeak: 0,
+    totalEarned: 0,
+    bestStream: 0,
+    moderator: false,
+    adBoost: false,
+    milestones: []
+  };
+
+  saveState();
+  enterGame();
+  toast('Первые 600 ₴ от родителей — на старт. Дальше сам.');
+}
+
+/* ─────────────────────────── Вход в игру ─────────────────────────── */
+
+function enterGame(){
+  $('#createScreen').classList.add('hidden');
+  $('#gameScreen').classList.remove('hidden');
+  document.body.classList.add('playing');
+  applyColor();
+  buildPlatforms();
+  renderAll();
+  var feed = $('#chatFeed');
+  if(feed && !feed.children.length){
+    pushChat({kind:'sys', text:'Это чат твоего канала. Начни эфир — и здесь появятся первые зрители.'});
+  }
+  saveState();
+}
+
+function applyColor(){
+  var pair = AVATAR_COLORS[S.color] || AVATAR_COLORS[0];
+  document.documentElement.style.setProperty('--a1', pair[0]);
+  document.documentElement.style.setProperty('--a2', pair[1]);
+}
+
+/* ─────────────────────────── Рендер ─────────────────────────── */
+
+function renderAll(){
+  applyColor();
+  renderHUD();
+  renderProfile();
+  updatePlatforms();
+  renderStage();
+  renderShop();
+  renderTip();
+  renderLive();
+}
+
+function renderHUD(){
+  var total = totalFollowers();
+  $('#hMoney').textContent = fmt(S.money);
+  $('#hFollowers').textContent = fmt(total);
+  $('#hEnergy').textContent = Math.round(S.energy);
+  $('#eFill').style.width = clamp(S.energy, 0, 100) + '%';
+  $('#eBar').classList.toggle('low', S.energy < 30);
+  $('#hDay').textContent = S.day;
+}
+
+function renderProfile(){
+  $('#profAva').textContent = initials(S.name);
+  $('#stageAva').textContent = initials(S.name);
+  $('#profName').textContent = S.name;
+  $('#profHandle').textContent = '@' + S.handles.tiktok;
+  $('#profMeta').textContent = S.age + ' ' + yearsWord(S.age) + ' · ' + S.city;
+  $('#profTitle').textContent = titleFor(totalFollowers());
+  $('#pBest').textContent = fmt(S.bestStream);
+  $('#pEarned').textContent = fmt(S.totalEarned) + ' ₴';
+}
+
+function renderTip(){
+  var tip;
+  if(!S.owned.includes('tripod')){
+    tip = 'Купи штатив — он откроет стримы на улице, а там зрителей больше.';
+  } else if(quality() < 9){
+    tip = 'Докупай аппаратуру: качество напрямую влияет на зрителей и донаты.';
+  } else if(totalFollowers() < 5000){
+    tip = 'Стримь чаще и качай хайп действиями — каждый эфир приносит подписчиков.';
+  } else {
+    tip = 'Пробуй разные платформы: у каждой свой темп роста и размер донатов.';
+  }
+  $('#tipText').textContent = tip;
+}
+
+function buildPlatforms(){
+  var wrap = $('#platforms');
+  if(!wrap) return;
+  wrap.innerHTML = '';
+  Object.keys(PLATFORMS).forEach(function(key){
+    var p = PLATFORMS[key];
+    var row = el('div', 'plat');
+    row.dataset.pid = p.id;
+
+    var badge = el('div', 'plat-badge', p.short);
+    badge.style.background = 'linear-gradient(135deg,' + p.c1 + ',' + p.c2 + ')';
+
+    var info = el('div', 'plat-info');
+    var name = el('div', 'plat-name', p.name);
+    var fol = el('div', 'plat-fol');
+    fol.id = 'fol-' + p.id;
+    info.appendChild(name);
+    info.appendChild(fol);
+
+    var go = el('button', 'plat-go', 'В эфир');
+    go.type = 'button';
+    go.dataset.go = p.id;
+
+    row.appendChild(badge);
+    row.appendChild(info);
+    row.appendChild(go);
+    wrap.appendChild(row);
+  });
+}
+
+function updatePlatforms(){
+  Object.keys(PLATFORMS).forEach(function(key){
+    var p = PLATFORMS[key];
+    var row = $('.plat[data-pid="' + p.id + '"]');
+    if(!row) return;
+    var fol = $('#fol-' + p.id);
+    var go = row.querySelector('.plat-go');
+    var isCurrent = S.streaming && S.currentPlatform === p.id;
+
+    row.classList.toggle('active', S.currentPlatform === p.id);
+    row.classList.toggle('on-air', isCurrent);
+    row.style.setProperty('--pc', p.c1);
+
+    if(fol){
+      fol.textContent = isCurrent ? 'в эфире' : fmt(S.followers[p.id]) + ' подписчиков';
+      fol.classList.toggle('live-txt', isCurrent);
+    }
+    if(go){
+      go.textContent = isCurrent ? 'Эфир' : 'В эфир';
+      go.disabled = S.streaming;
+      go.style.setProperty('--pc', p.c1);
+    }
+  });
+}
+
+function renderStage(){
+  var stage = $('#stage');
+  if(!stage) return;
+  var p = PLATFORMS[S.currentPlatform];
+
+  stage.dataset.loc = S.location;
+  stage.classList.toggle('is-live', S.streaming);
+
+  $('#idlePlat').textContent = p.name;
+  $('#idleTag').textContent = p.tag;
+  $('#platPill').textContent = p.short;
+  $('#platPill').style.background = 'linear-gradient(135deg,' + p.c1 + ',' + p.c2 + ')';
+  $('#stageLoc').textContent = S.location === 'street' ? 'Улица' : 'Дома';
+  $('#chatPlat').textContent = p.name;
+  $('#startBtn').disabled = S.streaming || S.energy < 6;
+
+  $all('.act[data-act]').forEach(function(b){ b.disabled = !S.streaming; });
+  $('#endBtn').disabled = !S.streaming;
+
+  $all('.loc').forEach(function(b){
+    var locked = b.dataset.loc === 'street' && !S.owned.includes('tripod');
+    b.disabled = locked || S.streaming;
+    b.classList.toggle('active', b.dataset.loc === S.location);
+  });
+
+  var hint = $('#locHint');
+  if(!S.owned.includes('tripod')){
+    hint.textContent = 'Штатив нужен, чтобы стримить с улицы.';
+  } else if(S.location === 'street'){
+    hint.textContent = 'Улица: больше зрителей, но энергия горит быстрее.';
+  } else {
+    hint.textContent = 'Дом: энергия тратится медленнее и донаты стабильнее.';
+  }
+}
+
+function renderShop(){
+  var list = $('#shopList');
+  if(!list) return;
+  var html = '';
+
+  if(shopTab === 'gear'){
+    GEAR.forEach(function(g){
+      var owned = S.owned.indexOf(g.id) !== -1;
+      html += '<div class="shop-item' + (owned ? ' owned' : '') + '">';
+      html += '<div class="ico">' + g.icon + '</div>';
+      html += '<div class="info"><div class="nm">' + g.name + '</div>';
+      html += '<div class="ds">' + (owned ? 'В сетапе · +' + g.q + ' к качеству' : g.desc) + '</div></div>';
+      if(owned){
+        html += '<span class="owned-tag">✓</span>';
+      } else {
+        html += '<button class="buy" type="button" data-buy="gear:' + g.id + '" data-price="' + g.price + '">₴ ' + fmt(g.price) + '</button>';
+      }
+      html += '</div>';
+    });
+  } else {
+    BOOSTS.forEach(function(b){
+      var lockedLabel = '';
+      if(b.id === 'energy' && S.energy >= 100) lockedLabel = 'Полная';
+      if(b.id === 'ad' && S.adBoost) lockedLabel = 'Активна';
+      if(b.id === 'mod' && S.moderator) lockedLabel = 'Нанят';
+      html += '<div class="shop-item">';
+      html += '<div class="ico">' + b.icon + '</div>';
+      html += '<div class="info"><div class="nm">' + b.name + '</div><div class="ds">' + b.desc + '</div></div>';
+      if(lockedLabel){
+        html += '<span class="owned-tag">' + lockedLabel + '</span>';
+      } else {
+        html += '<button class="buy" type="button" data-buy="boost:' + b.id + '" data-price="' + b.price + '">₴ ' + fmt(b.price) + '</button>';
+      }
+      html += '</div>';
+    });
+  }
+
+  list.innerHTML = html;
+  updateShopMoney();
+  $('#qPill').textContent = 'Качество ' + quality() + '/' + MAX_QUALITY;
+}
+
+function updateShopMoney(){
+  $all('#shopList .buy[data-price]').forEach(function(b){
+    b.disabled = S.money < Number(b.dataset.price);
+  });
+}
+
+function renderLive(){
+  if(!S) return;
+  var v = S.streaming ? Math.round(S.viewers) : 0;
+  $('#viewCount').textContent = fmt(v);
+  $('#chatOnline').textContent = fmt(v);
+  $('#hypeFill').style.width = clamp(S.hype, 0, 100) + '%';
+  $('#hypeVal').textContent = Math.round(S.hype) + '%';
+  $('#streamTime').textContent = stream ? mmss(Date.now() - stream.start) : '00:00';
+  var dot = $('#chatDot');
+  if(dot) dot.style.opacity = S.streaming ? '1' : '.5';
+  renderHUD();
+}
+
+/* ─────────────────────────── Игровые величины ─────────────────────────── */
+
+function quality(){
+  return S.owned.reduce(function(sum, id){
+    for(var i = 0; i < GEAR.length; i++){
+      if(GEAR[i].id === id) return sum + GEAR[i].q;
+    }
+    return sum;
+  }, 0);
+}
+
+function totalFollowers(){
+  return S.followers.tiktok + S.followers.youtube + S.followers.twitch + S.followers.telegram;
+}
+
+function titleFor(n){
+  if(n >= 1000000) return 'Легенда интернета';
+  if(n >= 100000) return 'Звезда стримов';
+  if(n >= 10000) return 'Любимец чата';
+  if(n >= 1000) return 'Стример';
+  if(n >= 100) return 'Новичок';
+  return 'Мечтатель';
+}
+
+function computeTarget(){
+  var p = PLATFORMS[S.currentPlatform];
+  var q = quality();
+  var f = S.followers[S.currentPlatform];
+  var loc = S.location === 'street' ? 1.3 : 1;
+  var boost = (stream && stream.boost) ? 1.7 : 1;
+  var hypeMul = 1 + S.hype / 150;
+  var base = (9 + Math.pow(f, 0.62) * (0.85 + q * 0.16)) * p.mult * loc * hypeMul * boost;
+  return base * (0.88 + Math.random() * 0.26);
+}
+
+/* ─────────────────────────── Эфир ─────────────────────────── */
+
+function startStream(pid){
+  if(!S || S.streaming) return;
+  if(pid && PLATFORMS[pid]) S.currentPlatform = pid;
+  if(S.energy < 6){
+    toast('Мало энергии. Поспи или купи энергетик.', 'warn');
+    return;
+  }
+  if(S.location === 'street' && !S.owned.includes('tripod')){
+    S.location = 'home';
+  }
+
+  S.streaming = true;
+  S.hype = 25;
+  S.viewers = 2 + Math.random() * 3;
+  S.targetViewers = S.viewers;
+  S.streamEarned = 0;
+  S.streamPeak = 0;
+  S.streamFollowersStart = S.followers[S.currentPlatform];
+
+  stream = {
+    start: Date.now(),
+    ticks: 0,
+    boost: !!S.adBoost,
+    lastEvent: 0
+  };
+  S.adBoost = false;
+
+  var feed = $('#chatFeed');
+  if(feed) feed.innerHTML = '';
+
+  var p = PLATFORMS[S.currentPlatform];
+  pushChat({kind:'sys', text:'Эфир на ' + p.name + ' начался. Ты в эфире как @' + S.handles[p.id]});
+  pushChat({kind:'sys', text:'Пиши в чат, реагируй на донаты и качай хайп.'});
+
+  if(stream.boost){
+    toast('📣 Реклама сработала: зрителей больше на 70%', 'good');
+  }
+
+  tickInt = setInterval(gameTick, TICK_MS);
+  smoothInt = setInterval(smoothTick, 110);
+  renderAll();
+  saveState();
+}
+
+function gameTick(){
+  if(!S.streaming || !stream) return;
+  var pid = S.currentPlatform;
+  var p = PLATFORMS[pid];
+  stream.ticks++;
+
+  S.energy = Math.max(0, S.energy - 0.9);
+  S.hype = Math.max(0, S.hype - 1.2);
+  S.targetViewers = computeTarget();
+
+  var rate = Math.min(0.9, 0.5 + S.viewers / 450);
+  var count = Math.random() < rate ? (S.viewers > 600 && Math.random() < 0.45 ? 2 : 1) : 0;
+  for(var i = 0; i < count; i++) pushChat(randomChat());
+
+  if(Math.random() < 0.18){
+    S.followers[pid] += 1;
+    if(Math.random() < 0.3){
+      pushChat({kind:'sys', text:rnd(NAMES) + ' подписался'});
+    }
+  }
+
+  var chance = Math.min(0.42, 0.015 + S.viewers / 360) * p.freq * (1 + S.hype / 160) * (S.moderator ? 1.1 : 1);
+  if(Math.random() < chance) makeDonation();
+
+  if(stream.ticks - stream.lastEvent > 14 && Math.random() < 0.5){
+    stream.lastEvent = stream.ticks;
+    randomEvent();
+  }
+
+  if(stream.ticks % 5 === 0){
+    updateShopMoney();
+    updatePlatforms();
+    renderHUD();
+  }
+
+  if(S.energy <= 0){
+    endStream(true);
+    return;
+  }
+  renderLive();
+}
+
+function smoothTick(){
+  if(!S.streaming) return;
+  S.viewers += (S.targetViewers - S.viewers) * 0.16;
+  if(S.viewers < 0) S.viewers = 0;
+  if(S.viewers > S.streamPeak) S.streamPeak = S.viewers;
+  renderLive();
+}
+
+function endStream(auto){
+  if(!S || !S.streaming || !stream) return;
+  var pid = S.currentPlatform;
+  var p = PLATFORMS[pid];
+
+  clearInterval(tickInt);
+  clearInterval(smoothInt);
+  tickInt = null;
+  smoothInt = null;
+
+  var duration = Math.max(1, Math.round((Date.now() - stream.start) / 1000));
+  var peak = Math.max(1, Math.round(S.streamPeak || S.viewers));
+  var hadBoost = stream.boost;
+  var hypeAtEnd = S.hype;
+
+  S.streaming = false;
+
+  var gain = 0;
+  var pay = 0;
+  if(duration >= 4){
+    gain = Math.round(peak * 0.9 * p.growth * (0.75 + Math.min(hypeAtEnd, 100) / 150));
+    pay = Math.round(peak * 1.0 * p.size * (S.location === 'street' ? 0.85 : 1));
+    S.followers[pid] += gain;
+    S.money += pay;
+  }
+
+  var donations = S.streamEarned;
+  var total = donations + pay;
+  S.totalEarned += total;
+  if(peak > S.bestStream) S.bestStream = peak;
+
+  S.hype = 0;
+  S.viewers = 0;
+  S.targetViewers = 0;
+  S.streamEarned = 0;
+  S.streamPeak = 0;
+  stream = null;
+
+  checkMilestone();
+  saveState();
+  renderAll();
+  pushChat({kind:'sys', text:duration >= 4 ? 'Эфир завершён. Чат разошёлся, но подписки остались.' : 'Слишком короткий эфир — зрители не успели зайти.'});
+  showSummary({platform:p, peak:peak, duration:duration, gain:gain, pay:pay, donations:donations, total:total, auto:!!auto, boosted:hadBoost});
+}
+
+function doAction(key, btn){
+  var a = ACTIONS[key];
+  if(!a || !S.streaming) return;
+  if(btn.dataset.cool) return;
+  if(S.energy < a.energy + 1){
+    toast('Энергии не хватает. Заверши эфир и поспи.', 'warn');
+    return;
+  }
+
+  S.hype = Math.min(100, S.hype + a.hype);
+  S.energy = Math.max(0, S.energy - a.energy);
+  S.targetViewers = computeTarget();
+
+  pushChat({kind:'me', name:S.name, color:'#ff7ab0', text:rnd(a.lines)});
+  if(Math.random() < 0.65){
+    setTimeout(function(){
+      if(S.streaming){
+        pushChat({kind:'chat', name:rnd(NAMES), color:nameColor(rnd(NAMES)), text:rnd(REACTIONS)});
+      }
+    }, 450);
+  }
+
+  btn.dataset.cool = '1';
+  btn.disabled = true;
+  setTimeout(function(){
+    delete btn.dataset.cool;
+    if(S.streaming) btn.disabled = false;
+  }, 2200);
+
+  renderLive();
+}
+
+function makeDonation(){
+  if(!S.streaming) return;
+  var p = PLATFORMS[S.currentPlatform];
+  var base = rnd(AMOUNTS);
+  var amount = Math.round(base * p.size * (0.9 + Math.random() * 0.25) / 5) * 5;
+  amount = Math.max(5, amount);
+  if(S.moderator) amount = Math.round(amount * 1.1 / 5) * 5;
+
+  var name = rnd(NAMES);
+  S.money += amount;
+  S.streamEarned += amount;
+
+  pushChat({
+    kind:'donate',
+    name:name,
+    color:nameColor(name),
+    amount:amount,
+    text:rnd(CHAT_POOL.donate)
+  });
+  stageToast('💸 ' + name + ' +' + fmt(amount) + ' ₴');
+
+  if(Math.random() < 0.35){
+    S.followers[S.currentPlatform] += 1;
+  }
+  renderHUD();
+  updateShopMoney();
+}
+
+function randomEvent(){
+  var r = Math.random();
+  if(r < 0.3){
+    S.hype = Math.min(100, S.hype + 26);
+    pushChat({kind:'sys', text:'🔥 Твой момент улетел в реки. Зрители валят!'});
+    stageToast('🔥 Клип завирусился: +26 хайпа');
+  } else if(r < 0.55){
+    S.hype = Math.min(100, S.hype + 14);
+    pushChat({kind:'sys', text:'🚀 Рейд от крупного стримера. Чат встречает новых!'});
+    stageToast('🚀 Рейд! Хайп растёт');
+  } else if(r < 0.78){
+    if(S.moderator){
+      pushChat({kind:'sys', text:'🛡️ Модератор забанил хейтера в чате.'});
+      stageToast('🛡️ Модератор на месте');
+    } else {
+      S.hype = Math.max(0, S.hype - 16);
+      pushChat({kind:'hate', name:'хейтер228', color:'#ff5d5d', text:'скучно, выключи стрим'});
+      stageToast('😠 Хейтер портит настроение');
+    }
+  } else {
+    makeDonation();
+    setTimeout(function(){ if(S.streaming) makeDonation(); }, 420);
+  }
+}
+
+function sleep(){
+  if(S.streaming){
+    toast('Сначала заверши эфир.', 'warn');
+    return;
+  }
+  S.day += 1;
+  S.energy = 100;
+  S.hype = 0;
+  saveState();
+  renderAll();
+  toast('🌙 Новый день. Энергия восстановлена.', 'good');
+}
+
+/* ─────────────────────────── Магазин ─────────────────────────── */
+
+function buyGear(id){
+  var g = null;
+  for(var i = 0; i < GEAR.length; i++) if(GEAR[i].id === id) g = GEAR[i];
+  if(!g || S.owned.indexOf(id) !== -1) return;
+  if(S.money < g.price){
+    toast('Не хватает ' + fmt(g.price - S.money) + ' ₴.', 'warn');
+    return;
+  }
+  S.money -= g.price;
+  S.owned.push(id);
+  saveState();
+  renderAll();
+  toast('Куплено: ' + g.name + ' · +' + g.q + ' к качеству', 'good');
+}
+
+function buyBoost(id){
+  var b = null;
+  for(var i = 0; i < BOOSTS.length; i++) if(BOOSTS[i].id === id) b = BOOSTS[i];
+  if(!b) return;
+  if(S.money < b.price){
+    toast('Не хватает ' + fmt(b.price - S.money) + ' ₴.', 'warn');
+    return;
+  }
+
+  if(id === 'energy'){
+    if(S.energy >= 100){ toast('Энергия и так полная.', 'warn'); return; }
+    S.money -= b.price;
+    S.energy = Math.min(100, S.energy + 30);
+    toast('⚡ +30 энергии', 'good');
+  } else if(id === 'ad'){
+    S.money -= b.price;
+    S.adBoost = true;
+    toast('📣 Реклама оплачена. Следующий эфир будет громче.', 'good');
+  } else if(id === 'promo'){
+    S.money -= b.price;
+    var pid = S.currentPlatform;
+    var add = Math.max(40, Math.round(S.followers[pid] * 0.08));
+    S.followers[pid] += add;
+    checkMilestone();
+    toast('🤝 Промо на ' + PLATFORMS[pid].name + ': +' + fmt(add) + ' подписчиков', 'good');
+  } else if(id === 'mod'){
+    if(S.moderator) return;
+    S.money -= b.price;
+    S.moderator = true;
+    toast('🛡️ Модератор нанят. Хейтеры в бане.', 'good');
+  }
+
+  saveState();
+  renderAll();
+}
+
+/* ─────────────────────────── Чат ─────────────────────────── */
+
+function pushChat(m){
+  var feed = $('#chatFeed');
+  if(!feed) return;
+
+  var row = el('div', 'msg' + (m.kind ? ' ' + m.kind : ''));
+
+  if(m.kind === 'sys'){
+    row.appendChild(el('span', 'tx', m.text));
+  } else if(m.kind === 'donate'){
+    var bodyD = el('div', 'body');
+    var nmD = el('span', 'nm', m.name);
+    nmD.style.color = m.color || '#ffd166';
+    bodyD.appendChild(nmD);
+    bodyD.appendChild(el('span', 'amt', '+' + fmt(m.amount) + ' ₴'));
+    bodyD.appendChild(el('span', 'tx', m.text));
+    row.appendChild(bodyD);
+  } else {
+    var dot = el('span', 'dot');
+    dot.style.background = m.color || '#8fc9ff';
+    var body = el('div', 'body');
+    var nm = el('span', 'nm', m.name);
+    nm.style.color = m.color || '#8fc9ff';
+    body.appendChild(nm);
+    body.appendChild(document.createTextNode(' '));
+    body.appendChild(el('span', 'tx', m.text));
+    row.appendChild(dot);
+    row.appendChild(body);
+  }
+
+  feed.appendChild(row);
+  while(feed.children.length > 70) feed.removeChild(feed.firstChild);
+  feed.scrollTop = feed.scrollHeight;
+}
+
+function randomChat(){
+  var q = quality();
+  var pool = CHAT_POOL.any.slice();
+  if(q <= 4){
+    pool = pool.concat(CHAT_POOL.low);
+  } else if(q >= 9){
+    pool = pool.concat(CHAT_POOL.high);
+  }
+  pool = pool.concat(S.location === 'street' ? CHAT_POOL.street : CHAT_POOL.home);
+  var name = rnd(NAMES);
+  return {kind:'line', name:name, color:nameColor(name), text:rnd(pool)};
+}
+
+/* ─────────────────────────── Тосты и модалка ─────────────────────────── */
+
+function stageToast(text){
+  var wrap = $('#stageToasts');
+  if(!wrap) return;
+  var t = el('div', 'stage-toast', text);
+  wrap.appendChild(t);
+  setTimeout(function(){
+    t.classList.add('out');
+    setTimeout(function(){ t.remove(); }, 320);
+  }, 2400);
+  while(wrap.children.length > 3) wrap.removeChild(wrap.firstChild);
+}
+
+function toast(text, type){
+  var wrap = $('#gtoasts');
+  if(!wrap) return;
+  var t = el('div', 'gtoast' + (type ? ' ' + type : ''), text);
+  wrap.appendChild(t);
+  setTimeout(function(){
+    t.classList.add('out');
+    setTimeout(function(){ t.remove(); }, 320);
+  }, 2800);
+  while(wrap.children.length > 4) wrap.removeChild(wrap.firstChild);
+}
+
+function openModal(opts){
+  $('#modalTitle').textContent = opts.title;
+  $('#modalBody').innerHTML = opts.html;
+  var actions = $('#modalActions');
+  actions.innerHTML = '';
+  (opts.buttons || []).forEach(function(b){
+    var btn = el('button', 'btn ' + (b.cls || 'btn-primary'), b.label);
+    btn.type = 'button';
+    btn.addEventListener('click', function(){
+      closeModal();
+      if(b.onClick) b.onClick();
+    });
+    actions.appendChild(btn);
+  });
+  $('#modalBack').hidden = false;
+}
+
+function closeModal(){
+  $('#modalBack').hidden = true;
+}
+
+function showSummary(d){
+  var rows = [
+    ['Пик зрителей', fmt(d.peak)],
+    ['Длительность', mmss(d.duration * 1000)],
+    ['Новые подписчики', '+' + fmt(d.gain)],
+    ['Всего подписчиков', fmt(totalFollowers())],
+    ['Донаты', fmt(d.donations) + ' ₴'],
+    ['Выплата платформы', fmt(d.pay) + ' ₴']
+  ];
+  var note;
+  if(d.duration < 4){
+    note = 'Слишком короткий эфир — зрители даже не успели зайти. В следующий раз дай им минуту.';
+  } else if(d.gain > 150){
+    note = 'Чат требует продолжения. Ты набираешь ход — не останавливайся.';
+  } else if(d.gain > 30){
+    note = 'Хороший эфир. Аудитория запомнила твой ник.';
+  } else {
+    note = 'Начало положено. Следующий эфир будет сильнее.';
+  }
+
+  var html = '';
+  html += '<div class="sum-hero">';
+  html += '<span>' + esc(d.platform.name) + (d.boosted ? ' · с рекламой' : '') + '</span>';
+  html += '<b>' + (d.total > 0 ? '+' + fmt(d.total) + ' ₴' : '0 ₴') + '</b>';
+  html += '<small>заработок за эфир</small>';
+  html += '</div>';
+  html += '<div class="sum-grid">';
+  rows.forEach(function(r){
+    html += '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>';
+  });
+  html += '</div>';
+  html += '<p class="sum-note">' + note + '</p>';
+
+  openModal({
+    title: d.auto ? 'Ты вырубился в эфире' : 'Эфир завершён',
+    html: html,
+    buttons: [{label:'Продолжить', cls:'btn-primary'}]
+  });
+}
+
+function checkMilestone(){
+  var total = totalFollowers();
+  [100, 1000, 10000, 100000, 1000000].forEach(function(m){
+    if(total >= m && S.milestones.indexOf(m) === -1){
+      S.milestones.push(m);
+      toast('🎉 ' + fmt(m) + ' подписчиков на всех платформах!', 'good');
+      pushChat({kind:'sys', text:'🎉 ' + fmt(m) + ' подписчиков! Новая ступень.'});
+    }
+  });
+}
+
+/* ─────────────────────────── Сохранение ─────────────────────────── */
+
+function saveState(){
+  if(!S) return;
+  try{
+    localStorage.setItem(SAVE_KEY, JSON.stringify(S));
+  }catch(e){}
+}
+
+function loadState(){
+  try{
+    var raw = localStorage.getItem(SAVE_KEY);
+    if(!raw) return null;
+    var d = JSON.parse(raw);
+    if(!d || !d.created || !d.followers || !d.handles || !d.name) return null;
+
+    d.streaming = false;
+    d.hype = 0;
+    d.viewers = 0;
+    d.targetViewers = 0;
+    d.streamEarned = 0;
+    d.streamPeak = 0;
+    if(!Array.isArray(d.owned)) d.owned = ['phone'];
+    if(!PLATFORMS[d.currentPlatform]) d.currentPlatform = 'tiktok';
+    if(d.location === 'street' && d.owned.indexOf('tripod') === -1) d.location = 'home';
+    if(!AVATAR_COLORS[d.color]) d.color = 0;
+    if(!Array.isArray(d.milestones)) d.milestones = [];
+    d.money = Number(d.money) || 0;
+    d.energy = clamp(Number(d.energy) || 0, 0, 100);
+    d.day = Math.max(1, Number(d.day) || 1);
+    d.totalEarned = Number(d.totalEarned) || 0;
+    d.bestStream = Number(d.bestStream) || 0;
+    ['tiktok','youtube','twitch','telegram'].forEach(function(k){
+      d.followers[k] = Math.max(0, Number(d.followers[k]) || 0);
+    });
+    return d;
+  }catch(e){
+    return null;
+  }
+}
+
+/* ─────────────────────────── События ─────────────────────────── */
+
+function bindGameEvents(){
+  $('#startBtn').addEventListener('click', function(){ startStream(S.currentPlatform); });
+  $('#endBtn').addEventListener('click', function(){ endStream(false); });
+  $('#sleepBtn').addEventListener('click', sleep);
+
+  $('#resetBtn').addEventListener('click', function(){
+    openModal({
+      title: 'Начать заново?',
+      html: '<p class="sum-note">Карьера «' + esc(S.name) + '», подписчики и сетап будут удалены. Это необратимо.</p>',
+      buttons: [
+        {label:'Отмена', cls:'btn-ghost'},
+        {label:'Удалить', cls:'btn-danger', onClick: function(){
+          try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+          location.reload();
+        }}
+      ]
+    });
+  });
+
+  $('#actions').addEventListener('click', function(e){
+    var btn = e.target.closest('.act[data-act]');
+    if(!btn || btn.disabled || !S.streaming) return;
+    doAction(btn.dataset.act, btn);
+  });
+
+  $('#locRow').addEventListener('click', function(e){
+    var b = e.target.closest('.loc');
+    if(!b || b.disabled || !S || S.streaming) return;
+    if(b.dataset.loc === 'street' && !S.owned.includes('tripod')){
+      toast('Сначала купи штатив в магазине.', 'warn');
+      return;
+    }
+    S.location = b.dataset.loc;
+    saveState();
+    renderStage();
+    renderAll();
+  });
+
+  $('#platforms').addEventListener('click', function(e){
+    var go = e.target.closest('.plat-go');
+    if(go){
+      if(!go.disabled) startStream(go.dataset.go);
+      return;
+    }
+    var row = e.target.closest('.plat');
+    if(row && S && !S.streaming){
+      S.currentPlatform = row.dataset.pid;
+      saveState();
+      renderAll();
+    }
+  });
+
+  $('#shopList').addEventListener('click', function(e){
+    var btn = e.target.closest('.buy');
+    if(!btn || btn.disabled) return;
+    var parts = btn.dataset.buy.split(':');
+    if(parts[0] === 'gear') buyGear(parts[1]);
+    else if(parts[0] === 'boost') buyBoost(parts[1]);
+  });
+
+  $all('.stab').forEach(function(b){
+    b.addEventListener('click', function(){
+      shopTab = b.dataset.tab;
+      $all('.stab').forEach(function(x){ x.classList.toggle('active', x === b); });
+      renderShop();
+    });
+  });
+
+  $('#modalBack').addEventListener('click', function(e){
+    if(e.target === $('#modalBack')) closeModal();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !$('#modalBack').hidden) closeModal();
+  });
+
+  window.addEventListener('beforeunload', saveState);
+}
+
+/* ─────────────────────────── Старт ─────────────────────────── */
+
+function init(){
+  initCreate();
+  bindGameEvents();
+
+  var saved = loadState();
+  if(saved){
+    S = saved;
+    enterGame();
+  } else {
+    $('#gameScreen').classList.add('hidden');
+  }
+}
+
+init();
+
+})();
+</script>
