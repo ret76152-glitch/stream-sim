@@ -248,6 +248,8 @@ h1,h2,h3,p{margin:0}
 .top-actions{display:flex;gap:7px}
 .top-actions .btn{padding:9px 13px;font-size:12.5px}
 .top-actions .btn.icon{width:36px;padding:0;height:36px;font-size:16px;line-height:1}
+#donateBtn{color:#ffe3a3;border-color:rgba(255,197,61,.3);background:rgba(255,197,61,.06)}
+#donateBtn:hover{background:rgba(255,197,61,.13);border-color:rgba(255,197,61,.45)}
 
 /* ── Сетка ──────────────────────────────────────────────────────────── */
 .game{
@@ -704,6 +706,22 @@ h1,h2,h3,p{margin:0}
 .sum-grid span{display:block;font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
 .sum-grid b{display:block;font-family:var(--mono);font-size:13.5px;margin-top:3px;font-variant-numeric:tabular-nums}
 .sum-note{font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:14px}
+
+/* ── Донат-магазин ─────────────────────────────────────────────────── */
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 2px}
+.pack{
+  border:1px solid var(--line);background:rgba(255,255,255,.035);
+  border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:7px;
+}
+.pack.hot{border-color:rgba(255,197,61,.36);background:linear-gradient(180deg,rgba(255,197,61,.1),rgba(255,255,255,.02))}
+.pack-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pack-amt{font-family:var(--mono);font-size:14.5px;font-weight:700;color:var(--amber);font-variant-numeric:tabular-nums}
+.pack-tag{font-size:8px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 5px;white-space:nowrap}
+.pack-price{font-size:10.5px;color:var(--dim)}
+.pack-price b{color:var(--txt);font-family:var(--mono);font-weight:700}
+.pack-buy{padding:7px 10px;font-size:11.5px;border-radius:9px}
+.pack-note{font-size:11px;line-height:1.5;color:var(--dim);margin:10px 0 0}
+.pack-note b{color:var(--muted)}
 .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
 .modal-actions .btn{flex:1}
 
@@ -863,6 +881,7 @@ h1,h2,h3,p{margin:0}
         <div class="stat day">День<b id="hDay">1</b></div>
       </div>
       <div class="top-actions">
+        <button class="btn btn-ghost" id="donateBtn" type="button">Донат</button>
         <button class="btn btn-ghost" id="sleepBtn" type="button">Поспать</button>
         <button class="btn btn-ghost icon" id="resetBtn" type="button" aria-label="Начать заново" title="Начать заново">⟳</button>
       </div>
@@ -1055,6 +1074,13 @@ var CHAT_POOL = {
 };
 
 var AMOUNTS = [20,20,30,50,50,50,69,100,100,150,200,250,500,1000];
+
+var DEMO_PACKS = [
+  {amount:1000,  price:49,   tag:'старт'},
+  {amount:5000,  price:199,  tag:'популярный', hot:true},
+  {amount:15000, price:499,  tag:'выгодно'},
+  {amount:50000, price:1499, tag:'максимум'}
+];
 var REACTIONS = ['🔥🔥🔥','го ещё','лооол','красиво','лучший','вот это да','давай ещё','ТОП','чат в восторге'];
 
 var ACTIONS = {
@@ -2049,6 +2075,46 @@ function showSummary(d){
   });
 }
 
+/* ─────────────────────────── Донат-магазин (демо) ─────────────────────────── */
+
+function openDonateShop(){
+  var html = '';
+  html += '<p class="sum-note" style="margin-top:0">Демо-режим. Настоящие деньги не списываются, данные карты не запрашиваются.</p>';
+  html += '<div class="packs">';
+  DEMO_PACKS.forEach(function(p){
+    html += '<div class="pack' + (p.hot ? ' hot' : '') + '">';
+    html += '<div class="pack-top"><span class="pack-amt">' + fmt(p.amount) + ' ₴</span><span class="pack-tag">' + p.tag + '</span></div>';
+    html += '<div class="pack-price">Цена: <b>' + fmt(p.price) + ' ₴</b> · демо</div>';
+    html += '<button class="btn btn-primary pack-buy" type="button" data-pack="' + p.amount + '" data-price="' + p.price + '">Зачислить</button>';
+    html += '</div>';
+  });
+  html += '</div>';
+  html += '<p class="pack-note"><b>Как это работает:</b> в демо-версии пакет зачисляется сразу, без оплаты. Для реальных платежей нужен платёжный провайдер и сервер — карта вводится только на его защищённой странице.</p>';
+  openModal({
+    title:'Донат-магазин',
+    html:html,
+    buttons:[{label:'Закрыть', cls:'btn-ghost'}]
+  });
+}
+
+function confirmDemoPack(amount, price){
+  if(!S) return;
+  openModal({
+    title:'Демо-платёж',
+    html:'<p class="sum-note" style="margin-top:0">Пакет <b>' + fmt(amount) + ' ₴</b> за <b>' + fmt(price) + ' ₴</b>.</p>' +
+         '<p class="pack-note">Это симуляция: настоящие деньги не списываются, карта не нужна. Игровая валюта будет зачислена сразу.</p>',
+    buttons:[
+      {label:'Отмена', cls:'btn-ghost'},
+      {label:'Зачислить', cls:'btn-primary', onClick:function(){
+        S.money += amount;
+        saveState();
+        renderAll();
+        toast('✅ Демо-пополнение: +' + fmt(amount) + ' ₴', 'good');
+      }}
+    ]
+  });
+}
+
 function checkMilestone(){
   var total = totalFollowers();
   [100, 1000, 10000, 100000, 1000000].forEach(function(m){
@@ -2108,6 +2174,7 @@ function bindGameEvents(){
   $('#startBtn').addEventListener('click', function(){ startSession(S.currentPlatform); });
   $('#endBtn').addEventListener('click', function(){ endStream(false); });
   $('#sleepBtn').addEventListener('click', sleep);
+  $('#donateBtn').addEventListener('click', openDonateShop);
 
   $('#resetBtn').addEventListener('click', function(){
     openModal({
@@ -2174,6 +2241,12 @@ function bindGameEvents(){
 
   $('#modalBack').addEventListener('click', function(e){
     if(e.target === $('#modalBack')) closeModal();
+  });
+
+  $('#modalBody').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-pack]');
+    if(!btn) return;
+    confirmDemoPack(Number(btn.dataset.pack), Number(btn.dataset.price));
   });
 
   document.addEventListener('keydown', function(e){
