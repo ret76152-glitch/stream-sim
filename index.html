@@ -1,6 +1,6 @@
 <title>Стрим с нуля</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Симулятор стримера: создай персонажа, выбери возраст и город, стримь на TikTok, YouTube, Twitch и в Telegram, читай живой чат, собирай донаты в гривнах и прокачивай сетап от телефона до игрового ПК. Игра про рост с нуля, стримы дома и на улице, хайп и аппаратуру.">
+<meta name="claude:search" content="Симулятор стримера: создай персонажа, выбери возраст и город, веди эфиры на TikTok, YouTube и Twitch, публикуй посты в Telegram, читай живой чат и комментарии, собирай донаты в гривнах и прокачивай сетап от телефона до игрового ПК. Эфира хватает примерно на 10 минут, меню компактное, кнопки крупные.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2d78'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M25 19l22 13-22 13z' fill='white'/%3E%3C/svg%3E">
 <style>
 /* ── Токены ─────────────────────────────────────────────────────────── */
@@ -183,8 +183,8 @@ h1,h2,h3,p{margin:0}
   background:var(--surface);
   color:var(--txt);
   border-radius:12px;
-  padding:9px 15px;
-  font-size:13px;font-weight:600;
+  padding:10px 17px;
+  font-size:13.5px;font-weight:600;
   transition:background .16s, transform .16s, border-color .16s, filter .16s, opacity .16s;
 }
 .btn:hover{background:var(--surface-2);transform:translateY(-1px)}
@@ -197,7 +197,7 @@ h1,h2,h3,p{margin:0}
 }
 .btn-primary:hover{filter:brightness(1.07);background:linear-gradient(135deg,var(--pink),#ff6a3d 120%)}
 .btn-primary:disabled{filter:grayscale(.5)}
-.btn-lg{padding:13px 24px;font-size:14.5px;border-radius:14px}
+.btn-lg{padding:14px 30px;font-size:15px;border-radius:14px}
 .btn-ghost{background:transparent}
 .btn-ghost:hover{background:var(--surface)}
 .btn-danger{border-color:rgba(255,93,93,.4);color:#ff9a9a;background:rgba(255,93,93,.08)}
@@ -246,13 +246,13 @@ h1,h2,h3,p{margin:0}
 .ebar i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .3s}
 .ebar.low i{background:linear-gradient(90deg,#ff9a3d,var(--red))}
 .top-actions{display:flex;gap:7px}
-.top-actions .btn{padding:8px 12px;font-size:12px}
-.top-actions .btn.icon{width:34px;padding:0;height:34px;font-size:15px;line-height:1}
+.top-actions .btn{padding:9px 13px;font-size:12.5px}
+.top-actions .btn.icon{width:36px;padding:0;height:36px;font-size:16px;line-height:1}
 
 /* ── Сетка ──────────────────────────────────────────────────────────── */
 .game{
   display:grid;
-  grid-template-columns:300px minmax(0,1fr) 342px;
+  grid-template-columns:272px minmax(0,1fr) 316px;
   gap:14px;
   height:calc(100dvh - 104px);
   min-height:520px;
@@ -266,14 +266,14 @@ h1,h2,h3,p{margin:0}
   background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
   border:1px solid var(--line);
   border-radius:var(--r);
-  padding:13px;
+  padding:11px;
   backdrop-filter:blur(10px);
 }
 .panel-head{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font-family:var(--disp);font-weight:700;font-size:11px;
+  font-family:var(--disp);font-weight:700;font-size:10.5px;
   letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
-  margin-bottom:11px;
+  margin-bottom:9px;
 }
 .quality-pill{
   font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:0;
@@ -284,35 +284,35 @@ h1,h2,h3,p{margin:0}
 }
 
 /* ── Профиль ────────────────────────────────────────────────────────── */
-.prof-top{display:flex;align-items:center;gap:11px}
+.prof-top{display:flex;align-items:center;gap:10px}
 .prof-ava{
-  width:50px;height:50px;flex:none;border-radius:15px;
+  width:46px;height:46px;flex:none;border-radius:14px;
   display:grid;place-items:center;
-  font-family:var(--disp);font-weight:800;font-size:19px;color:#fff;
+  font-family:var(--disp);font-weight:800;font-size:17px;color:#fff;
   background:linear-gradient(135deg,var(--a1),var(--a2));
   box-shadow:0 10px 26px -10px var(--a1);
 }
-.prof-name{font-family:var(--disp);font-weight:800;font-size:16px;letter-spacing:-.01em;line-height:1.2}
-.prof-handle{font-size:11.5px;color:var(--muted);font-family:var(--mono);margin-top:2px}
-.prof-meta{font-size:12px;color:var(--muted);margin-top:10px}
+.prof-name{font-family:var(--disp);font-weight:800;font-size:15px;letter-spacing:-.01em;line-height:1.2}
+.prof-handle{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+.prof-meta{font-size:11.5px;color:var(--muted);margin-top:9px}
 .prof-title{
-  display:inline-block;margin-top:9px;
-  font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
-  padding:5px 9px;border-radius:7px;
+  display:inline-block;margin-top:8px;
+  font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  padding:4px 8px;border-radius:7px;
   color:#ffb3d0;
   background:linear-gradient(135deg,rgba(255,45,120,.16),rgba(139,92,246,.16));
   border:1px solid rgba(255,45,120,.24);
 }
 .prof-stats{
   display:grid;grid-template-columns:1fr 1fr;gap:8px;
-  margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
 }
 .prof-stats b{
-  display:block;font-family:var(--mono);font-size:13px;font-weight:700;
+  display:block;font-family:var(--mono);font-size:12.5px;font-weight:700;
   font-variant-numeric:tabular-nums;
 }
 .prof-stats span{
-  display:block;font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;margin-top:2px;
+  display:block;font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;margin-top:2px;
 }
 
 /* ── Локации ────────────────────────────────────────────────────────── */
@@ -332,8 +332,8 @@ h1,h2,h3,p{margin:0}
 /* ── Платформы ──────────────────────────────────────────────────────── */
 .platforms{display:flex;flex-direction:column;gap:3px}
 .plat{
-  display:flex;align-items:center;gap:9px;
-  padding:7px;border-radius:12px;
+  display:flex;align-items:center;gap:8px;
+  padding:6px;border-radius:11px;
   border:1px solid transparent;
   transition:.15s;
   cursor:pointer;
@@ -341,18 +341,18 @@ h1,h2,h3,p{margin:0}
 .plat:hover{background:rgba(255,255,255,.035)}
 .plat.active{background:rgba(255,255,255,.055);border-color:var(--line)}
 .plat-badge{
-  width:32px;height:32px;flex:none;border-radius:10px;
+  width:30px;height:30px;flex:none;border-radius:9px;
   display:grid;place-items:center;
-  font-size:10px;font-weight:800;letter-spacing:-.03em;color:#07070c;
+  font-size:9.5px;font-weight:800;letter-spacing:-.03em;color:#07070c;
 }
 .plat-info{flex:1;min-width:0}
-.plat-name{font-size:12.5px;font-weight:600;line-height:1.3}
-.plat-fol{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:1px}
+.plat-name{font-size:12px;font-weight:600;line-height:1.3}
+.plat-fol{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:1px}
 .plat-fol.live-txt{color:var(--green);font-weight:700;display:flex;align-items:center;gap:4px}
 .plat-go{
   border:none;background:rgba(255,255,255,.065);
-  color:var(--txt);font-size:10.5px;font-weight:700;
-  padding:6px 9px;border-radius:8px;
+  color:var(--txt);font-size:10px;font-weight:700;
+  padding:7px 10px;border-radius:8px;
   transition:.15s;white-space:nowrap;flex:none;
 }
 .plat-go:hover:not(:disabled){background:var(--pc);color:#07070c}
@@ -386,6 +386,12 @@ h1,h2,h3,p{margin:0}
     radial-gradient(46% 42% at 16% 32%, rgba(51,214,255,.24), transparent 70%),
     radial-gradient(90% 52% at 50% 122%, rgba(139,92,246,.22), transparent 70%),
     linear-gradient(180deg,#071124,#0a0916 86%);
+}
+.stage.is-post .stage-bg{
+  background:
+    radial-gradient(55% 62% at 50% 28%, rgba(42,171,238,.26), transparent 70%),
+    radial-gradient(70% 60% at 18% 92%, rgba(139,92,246,.16), transparent 72%),
+    linear-gradient(180deg,#0a1628,#0a0914 86%);
 }
 .stage-bg::before{
   content:'';position:absolute;inset:0;
@@ -453,6 +459,16 @@ h1,h2,h3,p{margin:0}
 }
 .stage.is-live .live-pill{opacity:1;transform:none}
 .live-pill i{width:5px;height:5px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);animation:pulse 1.4s infinite}
+.post-pill{
+  display:none;align-items:center;
+  background:rgba(94,181,247,.14);
+  border:1px solid rgba(94,181,247,.45);
+  color:#9fd8ff;font-size:9.5px;font-weight:800;letter-spacing:.14em;
+  padding:5px 9px;border-radius:7px;
+}
+.stage.is-post .post-pill{display:flex}
+.stage.is-post .live-pill{display:none}
+.stage.is-post .eq{display:none}
 .loc-pill{
   font-size:9.5px;font-weight:700;letter-spacing:.04em;
   padding:5px 8px;border-radius:7px;
@@ -533,15 +549,15 @@ h1,h2,h3,p{margin:0}
 /* ── Действия ───────────────────────────────────────────────────────── */
 .actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:none}
 .act{
-  display:inline-flex;align-items:center;gap:5px;
+  display:inline-flex;align-items:center;gap:6px;
   border:1px solid var(--line);
   background:rgba(255,255,255,.032);
-  padding:7px 10px;border-radius:10px;
-  font-size:11.5px;font-weight:600;color:var(--txt);
+  padding:9px 13px;border-radius:11px;
+  font-size:12px;font-weight:600;color:var(--txt);
   transition:.15s;
   white-space:nowrap;
 }
-.act b{color:var(--green);font-size:9.5px;font-weight:800;font-family:var(--mono)}
+.act b{color:var(--green);font-size:10px;font-weight:800;font-family:var(--mono)}
 .act:hover:not(:disabled){background:rgba(255,255,255,.07);border-color:var(--line-2);transform:translateY(-1px)}
 .act:disabled{opacity:.32;cursor:not-allowed}
 .act.end{
@@ -615,39 +631,39 @@ h1,h2,h3,p{margin:0}
 .shop-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(0,0,0,.22);padding:3px;border-radius:10px;margin-bottom:9px}
 .stab{
   border:none;background:transparent;color:var(--muted);
-  font-size:11.5px;font-weight:600;padding:6px 8px;border-radius:8px;transition:.15s;
+  font-size:11px;font-weight:600;padding:7px 8px;border-radius:8px;transition:.15s;
 }
 .stab:hover{color:var(--txt)}
 .stab.active{background:var(--surface-2);color:var(--txt)}
 .shop-list{display:flex;flex-direction:column;gap:1px}
 .shop-item{
-  display:flex;align-items:center;gap:9px;
-  padding:7px;border-radius:11px;
+  display:flex;align-items:center;gap:8px;
+  padding:6px;border-radius:11px;
   transition:background .15s;
 }
 .shop-item:hover{background:rgba(255,255,255,.035)}
 .shop-item.owned{opacity:.62}
 .ico{
-  width:34px;height:34px;flex:none;border-radius:10px;
-  display:grid;place-items:center;font-size:16px;
+  width:32px;height:32px;flex:none;border-radius:9px;
+  display:grid;place-items:center;font-size:15px;
   background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.05);
 }
 .info{flex:1;min-width:0}
-.info .nm{font-size:12.5px;font-weight:600;line-height:1.3}
-.info .ds{font-size:10px;color:var(--dim);line-height:1.35;margin-top:1px}
+.info .nm{font-size:12px;font-weight:600;line-height:1.3}
+.info .ds{font-size:9.5px;color:var(--dim);line-height:1.35;margin-top:1px}
 .buy{
   flex:none;border:1px solid var(--line-2);
   background:rgba(255,255,255,.05);color:var(--txt);
   font-family:var(--mono);font-size:10.5px;font-weight:700;
-  padding:6px 9px;border-radius:8px;transition:.15s;white-space:nowrap;
+  padding:8px 10px;border-radius:8px;transition:.15s;white-space:nowrap;
 }
 .buy:hover:not(:disabled){background:var(--green);border-color:var(--green);color:#06110c}
 .buy:disabled{opacity:.35;cursor:not-allowed}
-.owned-tag{font-size:10px;font-weight:700;color:var(--green);white-space:nowrap;padding:0 3px}
+.owned-tag{font-size:9.5px;font-weight:700;color:var(--green);white-space:nowrap;padding:0 3px}
 .tip{
   border:1px dashed rgba(255,255,255,.13);
-  border-radius:14px;padding:11px 12px;
-  font-size:11px;line-height:1.5;color:var(--muted);
+  border-radius:14px;padding:10px 11px;
+  font-size:10.5px;line-height:1.5;color:var(--muted);
   display:flex;gap:8px;
 }
 .tip b{color:var(--txt);font-weight:700}
@@ -753,7 +769,7 @@ h1,h2,h3,p{margin:0}
   .top-actions{margin-left:auto}
   .stage{min-height:212px}
   .actions{gap:5px}
-  .act{padding:7px 8px;font-size:10.5px}
+  .act{padding:8px 10px;font-size:11px}
   .act b{display:none}
   .chat{height:320px}
   .modal{padding:20px}
@@ -887,7 +903,7 @@ h1,h2,h3,p{margin:0}
 
         <section class="tip">
           <span class="tip-ico">💡</span>
-          <div><b>Совет.</b> <span id="tipText">Выбери платформу и нажми «Начать эфир».</span></div>
+          <div><b>Совет.</b> <span id="tipText">Выбери платформу и запусти эфир или пост.</span></div>
         </section>
       </div>
 
@@ -897,6 +913,7 @@ h1,h2,h3,p{margin:0}
           <div class="stage-bg"></div>
           <div class="stage-top">
             <div class="live-pill"><i></i>LIVE</div>
+            <div class="post-pill" id="postPill">ПОСТ</div>
             <div class="loc-pill" id="stageLoc">Дома</div>
             <div class="spacer"></div>
             <div class="viewer-pill">
@@ -915,7 +932,7 @@ h1,h2,h3,p{margin:0}
 
           <div class="stage-bottom">
             <div class="hype">
-              <div class="hype-row"><span>ХАЙП</span><b id="hypeVal">0%</b></div>
+              <div class="hype-row"><span id="hypeLabel">ХАЙП</span><b id="hypeVal">0%</b></div>
               <div class="hype-bar"><i id="hypeFill"></i></div>
             </div>
             <div class="stream-time" id="streamTime">00:00</div>
@@ -926,24 +943,24 @@ h1,h2,h3,p{margin:0}
             <div class="idle-plat" id="idlePlat">TikTok</div>
             <div class="idle-tag" id="idleTag">Скорость и виральность</div>
             <button class="btn btn-primary btn-lg" id="startBtn" type="button">Начать эфир</button>
-            <div class="idle-hint">или выбери другую платформу слева</div>
+            <div class="idle-hint" id="idleHint">энергии хватит примерно на 10 минут эфира</div>
           </div>
 
           <div class="stage-toasts" id="stageToasts"></div>
         </section>
 
         <div class="actions" id="actions">
-          <button class="act" type="button" data-act="chat">💬 Ответить <b>+12</b></button>
-          <button class="act" type="button" data-act="music">🎵 Музыка <b>+8</b></button>
-          <button class="act" type="button" data-act="dance">🕺 Станцевать <b>+18</b></button>
-          <button class="act" type="button" data-act="setup">⚙️ Сетап <b>+10</b></button>
+          <button class="act" type="button" data-act="chat"><span class="act-label">💬 Ответить</span> <b>+12</b></button>
+          <button class="act" type="button" data-act="music"><span class="act-label">🎵 Музыка</span> <b>+8</b></button>
+          <button class="act" type="button" data-act="dance"><span class="act-label">🕺 Станцевать</span> <b>+18</b></button>
+          <button class="act" type="button" data-act="setup"><span class="act-label">⚙️ Сетап</span> <b>+10</b></button>
           <button class="act end" type="button" id="endBtn">Завершить</button>
         </div>
 
         <section class="panel chat">
           <div class="chat-head">
-            <span class="chat-title">Чат</span>
-            <span class="chat-meta"><i class="dot-live" id="chatDot"></i><span id="chatOnline">0</span> онлайн</span>
+            <span class="chat-title" id="chatTitle">Чат</span>
+            <span class="chat-meta"><i class="dot-live" id="chatDot"></i><span id="chatOnline">0</span> <span id="chatOnlineLabel">онлайн</span></span>
             <span class="chat-plat" id="chatPlat">TikTok</span>
           </div>
           <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
@@ -1049,6 +1066,8 @@ var ACTIONS = {
 
 var SAVE_KEY = 'stream_s_nulya_v1';
 var TICK_MS = 900;
+var POST_COST = 8;
+var POST_MS = 18000;
 
 /* ─────────────────────────── Состояние ─────────────────────────── */
 
@@ -1216,6 +1235,7 @@ function handleSubmit(e){
     owned: ['phone'],
     location: 'home',
     currentPlatform: 'tiktok',
+    mode: null,
     streaming: false,
     viewers: 0,
     targetViewers: 0,
@@ -1341,17 +1361,18 @@ function updatePlatforms(){
     var fol = $('#fol-' + p.id);
     var go = row.querySelector('.plat-go');
     var isCurrent = S.streaming && S.currentPlatform === p.id;
+    var isPostPlat = p.id === 'telegram';
 
     row.classList.toggle('active', S.currentPlatform === p.id);
     row.classList.toggle('on-air', isCurrent);
     row.style.setProperty('--pc', p.c1);
 
     if(fol){
-      fol.textContent = isCurrent ? 'в эфире' : fmt(S.followers[p.id]) + ' подписчиков';
+      fol.textContent = isCurrent ? (isPostPlat ? 'пост' : 'в эфире') : fmt(S.followers[p.id]) + ' подписчиков';
       fol.classList.toggle('live-txt', isCurrent);
     }
     if(go){
-      go.textContent = isCurrent ? 'Эфир' : 'В эфир';
+      go.textContent = isCurrent ? (isPostPlat ? 'Пост' : 'Эфир') : (isPostPlat ? 'Пост' : 'В эфир');
       go.disabled = S.streaming;
       go.style.setProperty('--pc', p.c1);
     }
@@ -1362,29 +1383,49 @@ function renderStage(){
   var stage = $('#stage');
   if(!stage) return;
   var p = PLATFORMS[S.currentPlatform];
+  var isPost = S.streaming && S.mode === 'post';
+  var postPlatform = S.currentPlatform === 'telegram';
 
   stage.dataset.loc = S.location;
   stage.classList.toggle('is-live', S.streaming);
+  stage.classList.toggle('is-post', isPost);
 
   $('#idlePlat').textContent = p.name;
   $('#idleTag').textContent = p.tag;
   $('#platPill').textContent = p.short;
   $('#platPill').style.background = 'linear-gradient(135deg,' + p.c1 + ',' + p.c2 + ')';
-  $('#stageLoc').textContent = S.location === 'street' ? 'Улица' : 'Дома';
+  $('#stageLoc').textContent = postPlatform ? 'Канал' : (S.location === 'street' ? 'Улица' : 'Дома');
   $('#chatPlat').textContent = p.name;
-  $('#startBtn').disabled = S.streaming || S.energy < 6;
+
+  $('#startBtn').textContent = postPlatform ? 'Опубликовать пост' : 'Начать эфир';
+  $('#startBtn').disabled = S.streaming || S.energy < (postPlatform ? POST_COST : 6);
+  $('#idleHint').textContent = postPlatform ? 'пост стоит ' + POST_COST + ' энергии' : 'энергии хватит примерно на 10 минут эфира';
+
+  $('#hypeLabel').textContent = postPlatform ? 'ОХВАТ' : 'ХАЙП';
+  $('#chatTitle').textContent = postPlatform ? 'Комментарии' : 'Чат';
+  $('#chatOnlineLabel').textContent = postPlatform ? 'просмотров' : 'онлайн';
+
+  var labels = postPlatform
+    ? {chat:'💬 Коммент', music:'🖼 Фото', dance:'📊 Опрос', setup:'📌 Закрепить'}
+    : {chat:'💬 Ответить', music:'🎵 Музыка', dance:'🕺 Станцевать', setup:'⚙️ Сетап'};
+  Object.keys(labels).forEach(function(k){
+    var label = $('.act[data-act="' + k + '"] .act-label');
+    if(label) label.textContent = labels[k];
+  });
 
   $all('.act[data-act]').forEach(function(b){ b.disabled = !S.streaming; });
   $('#endBtn').disabled = !S.streaming;
 
   $all('.loc').forEach(function(b){
     var locked = b.dataset.loc === 'street' && !S.owned.includes('tripod');
-    b.disabled = locked || S.streaming;
+    b.disabled = locked || S.streaming || postPlatform;
     b.classList.toggle('active', b.dataset.loc === S.location);
   });
 
   var hint = $('#locHint');
-  if(!S.owned.includes('tripod')){
+  if(postPlatform){
+    hint.textContent = 'Посты выходят в канал — локация не важна.';
+  } else if(!S.owned.includes('tripod')){
     hint.textContent = 'Штатив нужен, чтобы стримить с улицы.';
   } else if(S.location === 'street'){
     hint.textContent = 'Улица: больше зрителей, но энергия горит быстрее.';
@@ -1482,18 +1523,26 @@ function computeTarget(){
   var p = PLATFORMS[S.currentPlatform];
   var q = quality();
   var f = S.followers[S.currentPlatform];
-  var loc = S.location === 'street' ? 1.3 : 1;
+  var isPost = stream && stream.mode === 'post';
+  var loc = (!isPost && S.location === 'street') ? 1.3 : 1;
   var boost = (stream && stream.boost) ? 1.7 : 1;
+  var postMul = isPost ? 2.2 : 1;
   var hypeMul = 1 + S.hype / 150;
-  var base = (9 + Math.pow(f, 0.62) * (0.85 + q * 0.16)) * p.mult * loc * hypeMul * boost;
+  var base = (9 + Math.pow(f, 0.62) * (0.85 + q * 0.16)) * p.mult * loc * postMul * hypeMul * boost;
   return base * (0.88 + Math.random() * 0.26);
 }
 
-/* ─────────────────────────── Эфир ─────────────────────────── */
+/* ─────────────────────────── Эфир и посты ─────────────────────────── */
 
-function startStream(pid){
+function startSession(pid){
   if(!S || S.streaming) return;
   if(pid && PLATFORMS[pid]) S.currentPlatform = pid;
+  if(S.currentPlatform === 'telegram') startPost();
+  else startStream();
+}
+
+function startStream(){
+  if(!S || S.streaming) return;
   if(S.energy < 6){
     toast('Мало энергии. Поспи или купи энергетик.', 'warn');
     return;
@@ -1502,6 +1551,7 @@ function startStream(pid){
     S.location = 'home';
   }
 
+  S.mode = 'stream';
   S.streaming = true;
   S.hype = 25;
   S.viewers = 2 + Math.random() * 3;
@@ -1511,6 +1561,7 @@ function startStream(pid){
   S.streamFollowersStart = S.followers[S.currentPlatform];
 
   stream = {
+    mode: 'stream',
     start: Date.now(),
     ticks: 0,
     boost: !!S.adBoost,
@@ -1523,10 +1574,52 @@ function startStream(pid){
 
   var p = PLATFORMS[S.currentPlatform];
   pushChat({kind:'sys', text:'Эфир на ' + p.name + ' начался. Ты в эфире как @' + S.handles[p.id]});
-  pushChat({kind:'sys', text:'Пиши в чат, реагируй на донаты и качай хайп.'});
+  pushChat({kind:'sys', text:'Энергии хватит примерно на 10 минут. Реагируй на чат и качай хайп.'});
 
   if(stream.boost){
     toast('📣 Реклама сработала: зрителей больше на 70%', 'good');
+  }
+
+  tickInt = setInterval(gameTick, TICK_MS);
+  smoothInt = setInterval(smoothTick, 110);
+  renderAll();
+  saveState();
+}
+
+function startPost(){
+  if(!S || S.streaming) return;
+  if(S.energy < POST_COST){
+    toast('На пост нужно ' + POST_COST + ' энергии. Поспи или купи энергетик.', 'warn');
+    return;
+  }
+
+  S.mode = 'post';
+  S.streaming = true;
+  S.energy = Math.max(0, S.energy - POST_COST);
+  S.hype = 20;
+  S.viewers = 2 + Math.random() * 3;
+  S.targetViewers = S.viewers;
+  S.streamEarned = 0;
+  S.streamPeak = 0;
+
+  stream = {
+    mode: 'post',
+    start: Date.now(),
+    ticks: 0,
+    boost: !!S.adBoost,
+    lastEvent: 0,
+    duration: POST_MS
+  };
+  S.adBoost = false;
+
+  var feed = $('#chatFeed');
+  if(feed) feed.innerHTML = '';
+
+  pushChat({kind:'sys', text:'Пост опубликован в канале @' + S.handles.telegram});
+  pushChat({kind:'sys', text:'Подписчики читают, ставят реакции и комментируют.'});
+
+  if(stream.boost){
+    toast('📣 Реклама сработала: охваты больше на 70%', 'good');
   }
 
   tickInt = setInterval(gameTick, TICK_MS);
@@ -1541,22 +1634,29 @@ function gameTick(){
   var p = PLATFORMS[pid];
   stream.ticks++;
 
-  S.energy = Math.max(0, S.energy - 0.9);
+  var isPost = stream.mode === 'post';
+
+  if(!isPost){
+    S.energy = Math.max(0, S.energy - 0.15);
+  }
   S.hype = Math.max(0, S.hype - 1.2);
   S.targetViewers = computeTarget();
 
-  var rate = Math.min(0.9, 0.5 + S.viewers / 450);
+  var rate = isPost ? Math.min(0.75, 0.4 + S.viewers / 700) : Math.min(0.9, 0.5 + S.viewers / 450);
   var count = Math.random() < rate ? (S.viewers > 600 && Math.random() < 0.45 ? 2 : 1) : 0;
   for(var i = 0; i < count; i++) pushChat(randomChat());
 
-  if(Math.random() < 0.18){
+  if(Math.random() < (isPost ? 0.12 : 0.18)){
     S.followers[pid] += 1;
     if(Math.random() < 0.3){
       pushChat({kind:'sys', text:rnd(NAMES) + ' подписался'});
     }
   }
 
-  var chance = Math.min(0.42, 0.015 + S.viewers / 360) * p.freq * (1 + S.hype / 160) * (S.moderator ? 1.1 : 1);
+  var chance = isPost
+    ? Math.min(0.5, 0.02 + S.viewers / 350) * p.freq * (1 + S.hype / 160)
+    : Math.min(0.18, 0.004 + S.viewers / 1500) * p.freq * (1 + S.hype / 160);
+  chance *= (S.moderator ? 1.1 : 1);
   if(Math.random() < chance) makeDonation();
 
   if(stream.ticks - stream.lastEvent > 14 && Math.random() < 0.5){
@@ -1570,7 +1670,11 @@ function gameTick(){
     renderHUD();
   }
 
-  if(S.energy <= 0){
+  if(isPost && Date.now() - stream.start >= stream.duration){
+    endStream(true);
+    return;
+  }
+  if(!isPost && S.energy <= 0){
     endStream(true);
     return;
   }
@@ -1595,6 +1699,7 @@ function endStream(auto){
   tickInt = null;
   smoothInt = null;
 
+  var isPost = stream.mode === 'post';
   var duration = Math.max(1, Math.round((Date.now() - stream.start) / 1000));
   var peak = Math.max(1, Math.round(S.streamPeak || S.viewers));
   var hadBoost = stream.boost;
@@ -1604,9 +1709,15 @@ function endStream(auto){
 
   var gain = 0;
   var pay = 0;
-  if(duration >= 4){
-    gain = Math.round(peak * 0.9 * p.growth * (0.75 + Math.min(hypeAtEnd, 100) / 150));
-    pay = Math.round(peak * 1.0 * p.size * (S.location === 'street' ? 0.85 : 1));
+  var minDuration = isPost ? 3 : 4;
+  if(duration >= minDuration){
+    if(isPost){
+      gain = Math.round(peak * 0.5 * p.growth * (0.8 + Math.min(hypeAtEnd, 100) / 200));
+      pay = Math.round(peak * 0.9 * p.size);
+    } else {
+      gain = Math.round(peak * 0.9 * p.growth * (0.75 + Math.min(hypeAtEnd, 100) / 150));
+      pay = Math.round(peak * 1.0 * p.size * (S.location === 'street' ? 0.85 : 1));
+    }
     S.followers[pid] += gain;
     S.money += pay;
   }
@@ -1614,20 +1725,26 @@ function endStream(auto){
   var donations = S.streamEarned;
   var total = donations + pay;
   S.totalEarned += total;
-  if(peak > S.bestStream) S.bestStream = peak;
+  if(!isPost && peak > S.bestStream) S.bestStream = peak;
 
   S.hype = 0;
   S.viewers = 0;
   S.targetViewers = 0;
   S.streamEarned = 0;
   S.streamPeak = 0;
+  S.mode = null;
   stream = null;
 
   checkMilestone();
   saveState();
   renderAll();
-  pushChat({kind:'sys', text:duration >= 4 ? 'Эфир завершён. Чат разошёлся, но подписки остались.' : 'Слишком короткий эфир — зрители не успели зайти.'});
-  showSummary({platform:p, peak:peak, duration:duration, gain:gain, pay:pay, donations:donations, total:total, auto:!!auto, boosted:hadBoost});
+  pushChat({
+    kind:'sys',
+    text: isPost
+      ? 'Пост опубликован. Комментарии остались под постом.'
+      : (duration >= 4 ? 'Эфир завершён. Чат разошёлся, но подписки остались.' : 'Слишком короткий эфир — зрители не успели зайти.')
+  });
+  showSummary({platform:p, peak:peak, duration:duration, gain:gain, pay:pay, donations:donations, total:total, auto:!!auto, boosted:hadBoost, mode:isPost ? 'post' : 'stream', minDuration:minDuration});
 }
 
 function doAction(key, btn){
@@ -1635,7 +1752,7 @@ function doAction(key, btn){
   if(!a || !S.streaming) return;
   if(btn.dataset.cool) return;
   if(S.energy < a.energy + 1){
-    toast('Энергии не хватает. Заверши эфир и поспи.', 'warn');
+    toast(stream && stream.mode === 'post' ? 'Энергии не хватает. Заверши пост и поспи.' : 'Энергии не хватает. Заверши эфир и поспи.', 'warn');
     return;
   }
 
@@ -1691,22 +1808,23 @@ function makeDonation(){
 }
 
 function randomEvent(){
+  var isPost = stream && stream.mode === 'post';
   var r = Math.random();
   if(r < 0.3){
     S.hype = Math.min(100, S.hype + 26);
-    pushChat({kind:'sys', text:'🔥 Твой момент улетел в реки. Зрители валят!'});
-    stageToast('🔥 Клип завирусился: +26 хайпа');
+    pushChat({kind:'sys', text: isPost ? '🔥 Пост разлетелся по репостам. Канал читают!' : '🔥 Твой момент улетел в реки. Зрители валят!'});
+    stageToast(isPost ? '🔥 Пост завирусился: +26 охвата' : '🔥 Клип завирусился: +26 хайпа');
   } else if(r < 0.55){
     S.hype = Math.min(100, S.hype + 14);
-    pushChat({kind:'sys', text:'🚀 Рейд от крупного стримера. Чат встречает новых!'});
-    stageToast('🚀 Рейд! Хайп растёт');
+    pushChat({kind:'sys', text: isPost ? '🚀 Крупный канал сделал репост — охваты растут!' : '🚀 Рейд от крупного стримера. Чат встречает новых!'});
+    stageToast(isPost ? '🚀 Репост! Охваты растут' : '🚀 Рейд! Хайп растёт');
   } else if(r < 0.78){
     if(S.moderator){
-      pushChat({kind:'sys', text:'🛡️ Модератор забанил хейтера в чате.'});
+      pushChat({kind:'sys', text: isPost ? '🛡️ Модератор удалил токсичный комментарий.' : '🛡️ Модератор забанил хейтера в чате.'});
       stageToast('🛡️ Модератор на месте');
     } else {
       S.hype = Math.max(0, S.hype - 16);
-      pushChat({kind:'hate', name:'хейтер228', color:'#ff5d5d', text:'скучно, выключи стрим'});
+      pushChat({kind:'hate', name:'хейтер228', color:'#ff5d5d', text: isPost ? 'пост слабый, отписка' : 'скучно, выключи стрим'});
       stageToast('😠 Хейтер портит настроение');
     }
   } else {
@@ -1878,7 +1996,15 @@ function closeModal(){
 }
 
 function showSummary(d){
-  var rows = [
+  var isPost = d.mode === 'post';
+  var rows = isPost ? [
+    ['Просмотры', fmt(d.peak)],
+    ['Время поста', mmss(d.duration * 1000)],
+    ['Новые подписчики', '+' + fmt(d.gain)],
+    ['Всего подписчиков', fmt(totalFollowers())],
+    ['Донаты', fmt(d.donations) + ' ₴'],
+    ['Доход с канала', fmt(d.pay) + ' ₴']
+  ] : [
     ['Пик зрителей', fmt(d.peak)],
     ['Длительность', mmss(d.duration * 1000)],
     ['Новые подписчики', '+' + fmt(d.gain)],
@@ -1887,8 +2013,14 @@ function showSummary(d){
     ['Выплата платформы', fmt(d.pay) + ' ₴']
   ];
   var note;
-  if(d.duration < 4){
-    note = 'Слишком короткий эфир — зрители даже не успели зайти. В следующий раз дай им минуту.';
+  if(d.duration < (d.minDuration || 4)){
+    note = isPost
+      ? 'Пост слишком короткий — охваты не успели набраться.'
+      : 'Слишком короткий эфир — зрители даже не успели зайти. В следующий раз дай им минуту.';
+  } else if(isPost){
+    if(d.gain > 150) note = 'Пост разлетелся по репостам. Канал растёт — публикуй ещё.';
+    else if(d.gain > 30) note = 'Хороший пост. Подписчики ставят реакции и ждут следующий.';
+    else note = 'Пост вышел. Регулярность важнее одного всплеска.';
   } else if(d.gain > 150){
     note = 'Чат требует продолжения. Ты набираешь ход — не останавливайся.';
   } else if(d.gain > 30){
@@ -1899,9 +2031,9 @@ function showSummary(d){
 
   var html = '';
   html += '<div class="sum-hero">';
-  html += '<span>' + esc(d.platform.name) + (d.boosted ? ' · с рекламой' : '') + '</span>';
+  html += '<span>' + esc(d.platform.name) + (isPost ? ' · пост' : (d.boosted ? ' · с рекламой' : '')) + '</span>';
   html += '<b>' + (d.total > 0 ? '+' + fmt(d.total) + ' ₴' : '0 ₴') + '</b>';
-  html += '<small>заработок за эфир</small>';
+  html += '<small>' + (isPost ? 'заработок с поста' : 'заработок за эфир') + '</small>';
   html += '</div>';
   html += '<div class="sum-grid">';
   rows.forEach(function(r){
@@ -1911,7 +2043,7 @@ function showSummary(d){
   html += '<p class="sum-note">' + note + '</p>';
 
   openModal({
-    title: d.auto ? 'Ты вырубился в эфире' : 'Эфир завершён',
+    title: isPost ? 'Пост опубликован' : (d.auto ? 'Ты вырубился в эфире' : 'Эфир завершён'),
     html: html,
     buttons: [{label:'Продолжить', cls:'btn-primary'}]
   });
@@ -1945,6 +2077,7 @@ function loadState(){
     if(!d || !d.created || !d.followers || !d.handles || !d.name) return null;
 
     d.streaming = false;
+    d.mode = null;
     d.hype = 0;
     d.viewers = 0;
     d.targetViewers = 0;
@@ -1972,7 +2105,7 @@ function loadState(){
 /* ─────────────────────────── События ─────────────────────────── */
 
 function bindGameEvents(){
-  $('#startBtn').addEventListener('click', function(){ startStream(S.currentPlatform); });
+  $('#startBtn').addEventListener('click', function(){ startSession(S.currentPlatform); });
   $('#endBtn').addEventListener('click', function(){ endStream(false); });
   $('#sleepBtn').addEventListener('click', sleep);
 
@@ -2012,7 +2145,7 @@ function bindGameEvents(){
   $('#platforms').addEventListener('click', function(e){
     var go = e.target.closest('.plat-go');
     if(go){
-      if(!go.disabled) startStream(go.dataset.go);
+      if(!go.disabled) startSession(go.dataset.go);
       return;
     }
     var row = e.target.closest('.plat');
